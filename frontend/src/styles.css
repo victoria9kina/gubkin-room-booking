@@ -1,38 +1,56 @@
 :root {
   color-scheme: light;
   font-family: system-ui, sans-serif;
-  color: #172f32;
-  background: #f3f6f5;
-  --accent: #185e55;
-  --line: #d3e2df;
-  --muted: #4b6466;
+  color: #0c1726;
+  background: #efefef;
+  --accent: #0050e8;
+  --accent-hover: #003eb9;
+  --accent-soft: #dbe7ff;
+  --accent-border: #749dff;
+  --surface: #fff;
+  --line: #e2e4e8;
+  --field-border: #a4acb9;
+  --muted: #5b6779;
+  --shadow: 0 2px 8px rgb(12 23 38 / 8%);
 }
 * { box-sizing: border-box; }
 body { margin: 0; }
-header { background: #123737; color: #fff; }
+header { background: var(--surface); box-shadow: var(--shadow); }
 .topbar, main { max-width: 1152px; margin: auto; padding: 1.25rem clamp(1rem, 3vw, 2rem); }
 .topbar, .account, .actions, nav { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
 .topbar { justify-content: space-between; }
 header small, header strong { display: block; }
-header small { color: #b6d6d1; font-size: .73rem; letter-spacing: .11em; }
+header small { color: var(--accent); font-size: .78rem; font-weight: 750; letter-spacing: .04em; }
 header strong { font-size: 1.18rem; margin-top: .2rem; }
+.account { color: var(--muted); }
 h1 { margin: 1rem 0; font-size: clamp(1.7rem, 4vw, 2.4rem); line-height: 1.1; }
 h2 { margin: 0 0 .65rem; font-size: 1.2rem; }
 p { margin: .35rem 0; }
 .muted, .loading { color: var(--muted); }
-.panel { background: #fff; border: 1px solid var(--line); border-radius: .75rem; padding: 1.15rem; }
-.login { max-width: 440px; margin: clamp(1rem, 8vh, 5rem) auto; padding: clamp(1.2rem, 4vw, 2rem); }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: .5rem; padding: 1.15rem; box-shadow: var(--shadow); }
+.login {
+  max-width: 440px;
+  margin: clamp(1rem, 8vh, 5rem) auto;
+  padding: clamp(1.2rem, 4vw, 2rem);
+  border-top: 3px solid var(--accent);
+}
 .login h1 { margin: 0 0 1.35rem; }
 label, form { display: grid; gap: .45rem; }
 form { gap: .9rem; }
 label { font-weight: 600; }
 input, select, button { font: inherit; border-radius: .42rem; min-height: 2.65rem; }
-input, select { color: inherit; background: #fff; border: 1px solid #aebfbc; padding: .5rem .65rem; min-width: 0; width: 100%; }
+input, select { color: inherit; background: var(--surface); border: 1px solid var(--field-border); padding: .5rem .65rem; min-width: 0; width: 100%; }
 button { border: 1px solid var(--accent); background: var(--accent); color: #fff; font-weight: 650; padding: .45rem .8rem; cursor: pointer; }
-button.secondary, button.tab { background: #fff; color: var(--accent); }
-button.tab { border-color: var(--line); }
-button.tab.active { background: #dcece8; border-color: #9abcb5; }
-:focus-visible { outline: 3px solid #be722e; outline-offset: 3px; }
+button:not(:disabled):hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+button.secondary, button.tab { background: var(--surface); color: var(--accent); }
+button.secondary { border-color: var(--accent-border); }
+button.tab { color: var(--muted); border-color: var(--line); }
+button.tab.active, button.secondary:not(:disabled):hover, button.tab:not(:disabled):hover {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 button:disabled { opacity: .58; cursor: default; }
 .filters { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); align-items: end; }
 .cards, .columns, .times { display: grid; gap: 1rem; }
@@ -44,7 +62,7 @@ button:disabled { opacity: .58; cursor: default; }
 .rows { list-style: none; padding: 0; margin: .55rem 0 0; }
 .rows li { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .6rem; padding: .65rem 0; }
 .rows li + li { border-top: 1px solid var(--line); }
-.status { background: #e8f0ee; padding: .25rem .55rem; border-radius: .3rem; font-size: .9rem; }
+.status { background: var(--accent-soft); color: #194382; padding: .25rem .55rem; border-radius: .3rem; font-size: .9rem; }
 .feedback { padding: .7rem .9rem; border-radius: .4rem; margin: .85rem 0; }
 .error { background: #fcecec; color: #891f28; }
 .success { background: #e2f2e9; color: #1b5639; }
