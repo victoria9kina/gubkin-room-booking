@@ -1,0 +1,140 @@
+<header>
+  <div class="topbar">
+    <div><small>ГУБКИНСКИЙ УНИВЕРСИТЕТ</small><strong>Бронирование аудиторий</strong></div>
+    @if (api.session(); as session) {
+      <div class="account">
+        <span data-testid="user-role">{{ roles[session.user.role] }}</span>
+        <button type="button" class="secondary" (click)="signOut()" [disabled]="busy()" data-testid="logout">Выйти</button>
+      </div>
+    }
+  </div>
+</header>
+
+<main>
+  @if (api.session(); as session) {
+    <nav aria-label="Разделы">
+      <button type="button" class="tab" [class.active]="page() !== 'bookings'" (click)="roomsPage()" [disabled]="busy()" data-testid="nav-rooms">Аудитории</button>
+      <button type="button" class="tab" [class.active]="page() === 'bookings'" (click)="bookingsPage()" [disabled]="busy()" data-testid="nav-bookings">
+        {{ session.user.role === 'Admin' ? 'Заявки' : 'Мои брони' }}
+      </button>
+    </nav>
+    @if (error()) { <p class="feedback error" role="alert" data-testid="api-error">{{ error() }}</p> }
+    @if (notice()) { <p class="feedback success" role="status" data-testid="booking-success">{{ notice() }}</p> }
+    @if (busy()) { <p class="loading" role="status">Загрузка…</p> }
+    @switch (page()) {
+      @case ('rooms') {
+        <h1>Аудитории</h1>
+        <form class="panel filters" (ngSubmit)="roomsPage()">
+          <label>Мест от
+            <input name="capacity" type="number" min="1" [(ngModel)]="capacity" data-testid="filter-capacity">
+          </label>
+          <label>Тип
+            <select name="type" [(ngModel)]="type" data-testid="filter-type">
+              <option value="">Любой</option>
+              @for (kind of roomTypes; track kind) { <option [value]="kind">{{ types[kind] }}</option> }
+            </select>
+          </label>
+          <label>Проектор
+            <select name="projector" [(ngModel)]="projector" data-testid="filter-projector">
+              <option value="">Любой вариант</option><option value="true">Есть</option><option value="false">Нет</option>
+            </select>
+          </label>
+          <button [disabled]="busy()" data-testid="filter-submit">Показать</button>
+        </form>
+        <div class="cards">
+          @for (room of rooms(); track room.id) {
+            <article class="panel card" [attr.data-testid]="'room-' + room.id">
+              <p class="muted">{{ room.building }} · Этаж {{ room.floor }}</p>
+              <h2>Аудитория {{ room.number }}</h2>
+              <p>{{ types[room.type] }} · {{ room.capacity }} мест</p>
+              <p class="muted">{{ room.hasProjector ? 'Есть проектор' : 'Без проектора' }}</p>
+              <button type="button" class="secondary" [disabled]="busy()" (click)="roomPage(room)" [attr.data-testid]="'open-room-' + room.id">Открыть</button>
+            </article>
+          } @empty {
+            @if (!busy() && !error()) { <p data-testid="rooms-empty">Аудиторий по этим фильтрам нет.</p> }
+          }
+        </div>
+      }
+      @case ('room') {
+        @if (selected(); as room) {
+          <h1>Аудитория {{ room.number }}</h1>
+          <p class="muted">{{ room.building }} · {{ types[room.type] }} · {{ room.capacity }} мест</p>
+          <div class="columns">
+            <section class="panel">
+              <h2>Расписание</h2>
+              <label>Дата
+                <input type="date" [ngModel]="date" (ngModelChange)="date = $event; loadSchedule()" [disabled]="busy()" data-testid="schedule-date">
+              </label>
+              <ul class="rows">
+                @for (item of schedule(); track item.id) {
+                  <li [attr.data-testid]="'schedule-row-' + item.id">
+                    <strong>{{ item.start.slice(0, 5) }}–{{ item.end.slice(0, 5) }}</strong>
+                    <span class="status">{{ statuses[item.status] }}</span>
+                  </li>
+                } @empty {
+                  @if (!busy() && date) { <li data-testid="schedule-empty">На этот день броней нет.</li> }
+                }
+              </ul>
+            </section>
+            @if (session.user.role !== 'Admin') {
+              <section class="panel">
+                <h2>Создать бронь</h2>
+                <p class="muted">Дата берётся из расписания. Пн–сб, 08:00–21:00 по Москве.</p>
+                <form #draft="ngForm" (ngSubmit)="createBooking()">
+                  <div class="times">
+                    <label>Начало <input name="start" type="time" step="900" required [(ngModel)]="start" data-testid="booking-start"></label>
+                    <label>Окончание <input name="end" type="time" step="900" required [(ngModel)]="end" data-testid="booking-end"></label>
+                  </div>
+                  <label>Цель <input name="purpose" required [(ngModel)]="purpose" data-testid="booking-purpose"></label>
+                  <label>Человек <input name="attendees" type="number" min="1" [max]="room.capacity" required [(ngModel)]="attendees" data-testid="booking-attendees"></label>
+                  <button [disabled]="draft.invalid || busy() || !date || !purpose.trim()" data-testid="booking-submit">Отправить заявку</button>
+                </form>
+              </section>
+            }
+          </div>
+        }
+      }
+      @case ('bookings') {
+        <h1>{{ session.user.role === 'Admin' ? 'Заявки на бронирование' : 'Мои брони' }}</h1>
+        <div class="panel">
+          <ul class="rows">
+            @for (item of bookings(); track item.id) {
+              <li [attr.data-testid]="'booking-row-' + item.id">
+                <div>
+                  <strong>Аудитория {{ roomNames()[item.roomId] ?? ('№ ' + item.roomId) }}</strong>
+                  <p>{{ item.date }} · {{ item.start.slice(0, 5) }}–{{ item.end.slice(0, 5) }}</p>
+                  <p class="muted">{{ item.purpose }} · {{ item.attendees }} чел.</p>
+                </div>
+                <div class="actions">
+                  <span class="status" data-testid="booking-status">{{ statuses[item.status] }}</span>
+                  @if (session.user.role === 'Admin' && item.status === 'Pending') {
+                    <button type="button" (click)="changeBooking(item.id, 'approve')" [disabled]="busy()" data-testid="approve-booking">Подтвердить</button>
+                    <button type="button" class="secondary" (click)="changeBooking(item.id, 'reject')" [disabled]="busy()" data-testid="reject-booking">Отклонить</button>
+                  } @else if (session.user.role !== 'Admin' && (item.status === 'Pending' || item.status === 'Approved')) {
+                    <button type="button" class="secondary" (click)="changeBooking(item.id, 'cancel')" [disabled]="busy()" data-testid="cancel-booking">Отменить</button>
+                  }
+                </div>
+              </li>
+            } @empty {
+              @if (!busy() && !error()) { <li data-testid="bookings-empty">Броней пока нет.</li> }
+            }
+          </ul>
+        </div>
+      }
+    }
+  } @else {
+    <section class="panel login">
+      <h1 data-testid="login-heading">Вход в систему</h1>
+      <form #credentials="ngForm" (ngSubmit)="signIn()">
+        <label>Логин
+          <input name="login" required autocomplete="username" [(ngModel)]="login" data-testid="login-input">
+        </label>
+        <label>Пароль
+          <input name="password" type="password" required autocomplete="current-password" [(ngModel)]="password" data-testid="password-input">
+        </label>
+        @if (error()) { <p class="feedback error" role="alert" data-testid="login-error">{{ error() }}</p> }
+        <button [disabled]="credentials.invalid || !login.trim() || busy()" data-testid="login-submit">{{ busy() ? 'Вход…' : 'Войти' }}</button>
+      </form>
+    </section>
+  }
+</main>
