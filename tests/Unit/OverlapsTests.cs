@@ -1,0 +1,117 @@
+using BookingApi;
+using Microsoft.Extensions.Time.Testing;
+
+namespace GubkinUnitTests;
+
+public class OverlapsTests
+{
+    private static readonly DateTime CampusNowUtc = new(2026, 12, 2, 6, 0, 0, DateTimeKind.Utc);
+    private static readonly DateOnly Tomorrow = new(2026, 12, 3);
+
+    private static BookingRules CreateRules()
+    {
+        var clock = new FakeTimeProvider(new DateTimeOffset(CampusNowUtc, TimeSpan.Zero));
+        return new BookingRules(clock);
+    }
+
+    private static Room AnyRoom(int id = 1, int capacity = 30) => new()
+    {
+        Id = id, Number = "101", Building = "Main", Floor = 1,
+        Capacity = capacity, Type = RoomType.Lecture, HasProjector = true
+    };
+
+    private static BookingRequest AnyRequest(int roomId, TimeOnly start, TimeOnly end) => new(
+        roomId, Tomorrow, start, end, "Лекция", 10);
+
+    private static Booking ExistingBooking(int roomId, TimeOnly start, TimeOnly end,
+        BookingStatus status = BookingStatus.Approved) => new()
+    {
+        Id = 100, RoomId = roomId, UserId = 1, Date = Tomorrow,
+        Start = start, End = end, Purpose = "Уже занято", Attendees = 5,
+        Status = status, CreatedAt = DateTimeOffset.UtcNow
+    };
+
+    [Fact]
+    public void Overlap_NewBooking_CoversExisting_Throws409()
+    {
+        var rules = CreateRules();
+        var room = AnyRoom();
+        var existing = new[] { ExistingBooking(room.Id, new TimeOnly(10, 0), new TimeOnly(11, 0)) };
+        var request = AnyRequest(room.Id, new TimeOnly(9, 0), new TimeOnly(12, 0));
+        var error = Assert.Throws<ApiError>(() =>
+            rules.ValidateCreation(request, room, Role.Student, existing, []));
+        Assert.Equal(409, error.Status);
+    }
+
+    [Fact]
+    public void Overlap_NewBooking_StartsBeforeEndsInside_Throws409()
+    {
+        var rules = CreateRules();
+        var room = AnyRoom();
+        var existing = new[] { ExistingBooking(room.Id, new TimeOnly(10, 0), new TimeOnly(12, 0)) };
+        var request = AnyRequest(room.Id, new TimeOnly(9, 0), new TimeOnly(11, 0));
+        var error = Assert.Throws<ApiError>(() =>
+            rules.ValidateCreation(request, room, Role.Student, existing, []));
+        Assert.Equal(409, error.Status);
+    }
+
+    [Fact]
+    public void Overlap_NewBooking_StartsInsideEndsAfter_Throws409()
+    {
+        var rules = CreateRules();
+        var room = AnyRoom();
+        var existing = new[] { ExistingBooking(room.Id, new TimeOnly(10, 0), new TimeOnly(12, 0)) };
+        var request = AnyRequest(room.Id, new TimeOnly(11, 0), new TimeOnly(13, 0));
+        var error = Assert.Throws<ApiError>(() =>
+            rules.ValidateCreation(request, room, Role.Student, existing, []));
+        Assert.Equal(409, error.Status);
+    }
+
+    [Fact]
+    public void Adjacent_NewBookingStartsExactlyAtExistingEnd_Passes()
+    {
+        var rules = CreateRules();
+        var room = AnyRoom();
+        var existing = new[] { ExistingBooking(room.Id, new TimeOnly(10, 0), new TimeOnly(11, 0)) };
+        var request = AnyRequest(room.Id, new TimeOnly(11, 0), new TimeOnly(12, 0));
+        var status = rules.ValidateCreation(request, room, Role.Student, existing, []);
+        Assert.Equal(BookingStatus.Pending, status);
+    }
+
+    [Fact]
+    public void Adjacent_NewBookingEndsExactlyAtExistingStart_Passes()
+    {
+        var rules = CreateRules();
+        var room = AnyRoom();
+        var existing = new[] { ExistingBooking(room.Id, new TimeOnly(11, 0), new TimeOnly(12, 0)) };
+        var request = AnyRequest(room.Id, new TimeOnly(10, 0), new TimeOnly(11, 0));
+        var status = rules.ValidateCreation(request, room, Role.Student, existing, []);
+        Assert.Equal(BookingStatus.Pending, status);
+    }
+
+    [Fact]
+    public void Overlap_WithCancelledBooking_IsAllowed()
+    {
+        var rules = CreateRules();
+        var room = AnyRoom();
+        var existing = new[] {
+            ExistingBooking(room.Id, new TimeOnly(10, 0), new TimeOnly(11, 0), BookingStatus.Cancelled)
+        };
+        var request = AnyRequest(room.Id, new TimeOnly(10, 0), new TimeOnly(11, 0));
+        var status = rules.ValidateCreation(request, room, Role.Student, existing, []);
+        Assert.Equal(BookingStatus.Pending, status);
+    }
+
+    [Fact]
+    public void Overlap_WithRejectedBooking_IsAllowed()
+    {
+        var rules = CreateRules();
+        var room = AnyRoom();
+        var existing = new[] {
+            ExistingBooking(room.Id, new TimeOnly(10, 0), new TimeOnly(11, 0), BookingStatus.Rejected)
+        };
+        var request = AnyRequest(room.Id, new TimeOnly(10, 0), new TimeOnly(11, 0));
+        var status = rules.ValidateCreation(request, room, Role.Student, existing, []);
+        Assert.Equal(BookingStatus.Pending, status);
+    }
+}
