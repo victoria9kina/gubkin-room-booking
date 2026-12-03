@@ -17,12 +17,18 @@ public class WindowRulesTests
     }
 
     [Fact]
-    public void Start_Before_08_00_Is_Rejected()
+    public void Start_Before_08_30_Is_Rejected()
     {
         var rules = CreateRules();
         var error = Assert.Throws<ApiError>(() =>
-            rules.ValidateSlot(Today.AddDays(1), new TimeOnly(7, 45), new TimeOnly(8, 45)));
+            rules.ValidateSlot(Today.AddDays(1), new TimeOnly(8, 15), new TimeOnly(9, 45)));
         Assert.Equal(400, error.Status);
+    }
+
+    [Fact]
+    public void First_Pair_At_08_30_Is_Allowed()
+    {
+        CreateRules().ValidateSlot(Today.AddDays(1), new TimeOnly(8, 30), new TimeOnly(10, 0));
     }
 
     [Fact]
@@ -48,7 +54,7 @@ public class WindowRulesTests
     {
         var rules = CreateRules();
         var error = Assert.Throws<ApiError>(() =>
-            rules.ValidateSlot(Today, new TimeOnly(8, 0), new TimeOnly(9, 0)));
+            rules.ValidateSlot(Today, new TimeOnly(8, 30), new TimeOnly(10, 0)));
         Assert.Equal(400, error.Status);
     }
 

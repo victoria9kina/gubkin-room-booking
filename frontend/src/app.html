@@ -26,7 +26,7 @@
     @if (notice()) { <p class="feedback success" role="status" data-testid="booking-success">{{ notice() }}</p> }
     @if (page() === 'calendar') {
       <div class="calendar-heading">
-        <div><h1>Календарь бронирования</h1><p class="muted">Выбери время, чтобы посмотреть свободные аудитории. Время московское.</p></div>
+        <div><h1>Календарь бронирования</h1><p class="muted">Выбери пару, чтобы посмотреть свободные аудитории. Время московское.</p></div>
         <div class="week-controls">
           <button type="button" class="secondary" aria-label="Предыдущая неделя" (click)="moveWeek(-1)" data-testid="week-prev">‹</button>
           <strong>{{ days()[0].label }} – {{ days()[6].label }}</strong>
@@ -43,13 +43,13 @@
           </tr></thead>
           <tbody>
             @for (slot of slots; track slot.start) {
-              <tr><th scope="row">{{ slot.start }}</th>
+              <tr><th scope="row">{{ slot.start }}<br>{{ slot.end }}</th>
                 @for (day of days(); track day.date) {
                   <td [class.closed]="day.closed">
                     @for (booking of calendar().get(day.date + '-' + slot.start) ?? []; track booking.id) {
                       <div class="calendar-booking" [attr.data-testid]="'calendar-booking-' + booking.id">
                         <strong>Ауд. {{ roomNames().get(booking.roomId) ?? booking.roomId }}</strong>
-                        <span>{{ booking.purpose }}</span>
+                        <span>{{ booking.start.slice(0, 5) }}–{{ booking.end.slice(0, 5) }} · {{ booking.purpose }}</span>
                       </div>
                     }
                     <button class="slot" type="button" [disabled]="day.closed || !canBook(day.date, slot.start) || busy()"
@@ -108,9 +108,9 @@
     <button type="button" class="secondary" aria-label="Закрыть" (click)="dialog.close()" data-testid="close-slot">×</button>
   </div>
   <div class="times">
-    <label>Начало <input type="time" step="900" [disabled]="busy()" [ngModel]="start"
+    <label>Начало <input type="time" min="08:30" max="21:00" step="900" [disabled]="busy()" [ngModel]="start"
       (ngModelChange)="start = $event; loadAvailable()" data-testid="booking-start"></label>
-    <label>Окончание <input type="time" step="900" [disabled]="busy()" [ngModel]="end"
+    <label>Окончание <input type="time" min="08:30" max="21:00" step="900" [disabled]="busy()" [ngModel]="end"
       (ngModelChange)="end = $event; loadAvailable()" data-testid="booking-end"></label>
   </div>
   @if (slotError()) { <p class="feedback error" role="alert" data-testid="api-error">{{ slotError() }}</p> }
@@ -119,6 +119,20 @@
     <label>Поиск аудитории
       <input name="roomSearch" type="search" [ngModel]="filter()" (ngModelChange)="filter.set($event)" placeholder="Номер, корпус или тип" data-testid="room-search">
     </label>
+    <div class="times">
+      <label>Корпус
+        <select name="building" [ngModel]="building()" (ngModelChange)="setBuilding($event)" [disabled]="busy()" data-testid="room-building">
+          <option value="">Все корпуса</option>
+          @for (name of buildings(); track name) { <option [value]="name">{{ name }}</option> }
+        </select>
+      </label>
+      <label>Этаж
+        <select name="floor" [ngModel]="floor()" (ngModelChange)="setFloor($event)" [disabled]="busy()" data-testid="room-floor">
+          <option [ngValue]="null">Все этажи</option>
+          @for (number of floors(); track number) { <option [ngValue]="number">{{ number }} этаж</option> }
+        </select>
+      </label>
+    </div>
     <label>Аудитория
       <select name="room" required [(ngModel)]="roomId" [disabled]="busy()" data-testid="booking-room">
         <option [ngValue]="null">Выбрать аудиторию</option>
@@ -126,7 +140,7 @@
           @if (!filteredRooms().includes(chosen)) { <option [ngValue]="chosen.id">Ауд. {{ chosen.number }} · {{ chosen.building }}</option> }
         }
         @for (room of filteredRooms(); track room.id) {
-          <option [ngValue]="room.id">Ауд. {{ room.number }} · {{ room.building }} · {{ types[room.type] }} · {{ room.capacity }} мест</option>
+          <option [ngValue]="room.id">Ауд. {{ room.number }} · {{ room.building }} · {{ room.floor }} этаж · {{ types[room.type] }}</option>
         }
       </select>
     </label>

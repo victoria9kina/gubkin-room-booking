@@ -21,9 +21,12 @@ function monday(date: string) {
   return moveDate(date, -((day + 6) % 7));
 }
 
-function clockTime(minutes: number) {
-  const hours = String(Math.floor(minutes / 60)).padStart(2, '0');
-  return hours + ':' + String(minutes % 60).padStart(2, '0');
+const pairStarts = ['08:30', '10:15', '12:00', '14:00', '15:45', '17:30', '19:15'];
+
+function pairEnd(start: string) {
+  const [hours, minutes] = start.split(':').map(Number);
+  const end = hours * 60 + minutes + 90;
+  return String(Math.floor(end / 60)).padStart(2, '0') + ':' + String(end % 60).padStart(2, '0');
 }
 
 @Component({
@@ -43,8 +46,8 @@ class BookingApp {
     const date = moveDate(this.week(), index);
     return { name, date, label: date.slice(8, 10) + '.' + date.slice(5, 7), closed: index === 6 };
   }));
-  readonly slots = Array.from({ length: 26 }, (_, index) => ({
-    start: clockTime(480 + index * 30), end: clockTime(510 + index * 30)
+  readonly slots = pairStarts.map((start, index) => ({
+    start, end: pairEnd(start), displayUntil: pairStarts[index + 1] ?? '21:00'
   }));
   readonly rooms = signal<Room[]>([]);
   readonly bookings = signal<Booking[]>([]);
@@ -54,7 +57,7 @@ class BookingApp {
     for (const booking of this.bookings()) {
       if (!days.has(booking.date) || booking.status !== 'Approved') continue;
       for (const slot of this.slots) {
-        if (booking.start.slice(0, 5) >= slot.end || slot.start >= booking.end.slice(0, 5)) continue;
+        if (booking.start.slice(0, 5) >= slot.displayUntil || slot.start >= booking.end.slice(0, 5)) continue;
         const key = booking.date + '-' + slot.start;
         const items = rows.get(key) ?? [];
         items.push(booking);
@@ -66,10 +69,20 @@ class BookingApp {
   readonly roomNames = computed(() => new Map(this.rooms().map(room => [room.id, room.number])));
   readonly available = signal<Room[]>([]);
   readonly filter = signal('');
+  readonly building = signal('');
+  readonly floor = signal<number | null>(null);
+  readonly buildings = computed(() => [...new Set(this.available().map(room => room.building))].sort());
+  readonly floors = computed(() => [...new Set(this.available()
+    .filter(room => !this.building() || room.building === this.building())
+    .map(room => room.floor))].sort((a, b) => a - b));
   readonly filteredRooms = computed(() => {
     const query = this.filter().trim().toLowerCase();
     return this.available().filter(room =>
-      (room.number + ' ' + room.building + ' ' + types[room.type]).toLowerCase().includes(query));
+      (!this.building() || room.building === this.building()) &&
+      (this.floor() === null || room.floor === this.floor()) &&
+      (room.number + ' ' + room.building + ' ' + types[room.type]).toLowerCase().includes(query))
+      .sort((a, b) => a.building.localeCompare(b.building) || a.floor - b.floor ||
+        a.number.localeCompare(b.number, 'ru', { numeric: true }));
   });
   readonly busy = signal(false);
   readonly error = signal('');
@@ -119,8 +132,19 @@ class BookingApp {
     this.purpose = '';
     this.attendees = 1;
     this.filter.set('');
+    this.setBuilding('');
     this.dialog().nativeElement.showModal();
     this.loadAvailable();
+  }
+
+  setBuilding(building: string) {
+    this.building.set(building);
+    this.setFloor(null);
+  }
+
+  setFloor(floor: number | null) {
+    this.floor.set(floor);
+    this.roomId = null;
   }
 
   loadAvailable() {
@@ -131,7 +155,12 @@ class BookingApp {
       this.slotError.set('Укажи начало и окончание.');
       return;
     }
-    this.run(this.api.available(this.date, this.start, this.end), rooms => this.available.set(rooms), this.slotError);
+    this.run(this.api.available(this.date, this.start, this.end), rooms => {
+      this.available.set(rooms);
+      if (this.building() && !this.buildings().includes(this.building())) this.setBuilding('');
+      const floor = this.floor();
+      if (floor !== null && !this.floors().includes(floor)) this.setFloor(null);
+    }, this.slotError);
   }
 
   createBooking() {

@@ -16,8 +16,8 @@ public class BookingRules(TimeProvider clock)
         if (start.Ticks % TimeSpan.FromMinutes(15).Ticks != 0 ||
             end.Ticks % TimeSpan.FromMinutes(15).Ticks != 0)
             throw new ApiError(400, "Укажите время с шагом 15 минут.");
-        if (start < new TimeOnly(8, 0) || end > new TimeOnly(21, 0) || date.DayOfWeek == DayOfWeek.Sunday)
-            throw new ApiError(400, "Аудитории доступны с 08:00 до 21:00, кроме воскресенья.");
+        if (start < new TimeOnly(8, 30) || end > new TimeOnly(21, 0) || date.DayOfWeek == DayOfWeek.Sunday)
+            throw new ApiError(400, "Аудитории доступны с 08:30 до 21:00, кроме воскресенья.");
         var now = Now;
         if (date.ToDateTime(start) < now || date > DateOnly.FromDateTime(now).AddDays(14))
             throw new ApiError(400, "Выберите будущее время не позднее чем через 14 календарных дней.");
