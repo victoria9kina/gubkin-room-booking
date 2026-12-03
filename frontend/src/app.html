@@ -28,9 +28,11 @@
       <div class="calendar-heading">
         <div><h1>Календарь бронирования</h1><p class="muted">Выбери пару, чтобы посмотреть свободные аудитории. Время московское.</p></div>
         <div class="week-controls">
-          <button type="button" class="secondary" aria-label="Предыдущая неделя" (click)="moveWeek(-1)" data-testid="week-prev">‹</button>
+          @if (week() !== currentWeek) {
+            <button type="button" class="secondary" (click)="week.set(currentWeek)" data-testid="week-current">Текущая неделя</button>
+          }
           <strong>{{ days()[0].label }} – {{ days()[6].label }}</strong>
-          <button type="button" class="secondary" aria-label="Следующая неделя" (click)="moveWeek(1)" data-testid="week-next">›</button>
+          <button type="button" class="secondary" aria-label="Следующая неделя" (click)="nextWeek()" data-testid="week-next">›</button>
         </div>
       </div>
       <div class="calendar-scroll panel">
@@ -52,10 +54,12 @@
                         <span>{{ booking.start.slice(0, 5) }}–{{ booking.end.slice(0, 5) }} · {{ booking.purpose }}</span>
                       </div>
                     }
-                    <button class="slot" type="button" [disabled]="day.closed || !canBook(day.date, slot.start) || busy()"
-                      [attr.aria-label]="day.name + ' ' + day.label + ', ' + slot.start + ': выбрать аудиторию'"
-                      [attr.data-testid]="'slot-' + day.date + '-' + slot.start"
-                      (click)="openSlot(day.date, slot.start, slot.end)">+</button>
+                    @if (!day.closed && canBook(day.date, slot.start, slot.end)) {
+                      <button class="slot" type="button" [disabled]="busy()"
+                        [attr.aria-label]="day.name + ' ' + day.label + ', ' + slot.start + ': выбрать аудиторию'"
+                        [attr.data-testid]="'slot-' + day.date + '-' + slot.start"
+                        (click)="openSlot(day.date, slot.start, slot.end)">+</button>
+                    }
                   </td>
                 }
               </tr>

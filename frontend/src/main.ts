@@ -41,7 +41,8 @@ class BookingApp {
   readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
   readonly page = signal<'calendar' | 'bookings'>('calendar');
   readonly today = campusClock.format(new Date()).slice(0, 10);
-  readonly week = signal(monday(this.today));
+  readonly currentWeek = monday(this.today);
+  readonly week = signal(this.currentWeek);
   readonly days = computed(() => weekDays.map((name, index) => {
     const date = moveDate(this.week(), index);
     return { name, date, label: date.slice(8, 10) + '.' + date.slice(5, 7), closed: index === 6 };
@@ -55,7 +56,7 @@ class BookingApp {
     const rows = new Map<string, Booking[]>();
     const days = new Set(this.days().map(day => day.date));
     for (const booking of this.bookings()) {
-      if (!days.has(booking.date) || booking.status !== 'Approved') continue;
+      if (!days.has(booking.date) || !this.isActive(booking)) continue;
       for (const slot of this.slots) {
         if (booking.start.slice(0, 5) >= slot.displayUntil || slot.start >= booking.end.slice(0, 5)) continue;
         const key = booking.date + '-' + slot.start;
@@ -115,13 +116,21 @@ class BookingApp {
     this.notice.set('');
     this.error.set('');
     this.page.set('calendar');
-    this.week.set(monday(this.today));
+    this.week.set(this.currentWeek);
   }
 
-  moveWeek(by: number) { this.week.update(date => moveDate(date, by * 7)); }
+  nextWeek() { this.week.update(date => moveDate(date, 7)); }
 
-  canBook(date: string, start: string) {
-    return date <= moveDate(this.today, 14) && date + ' ' + start >= campusClock.format(new Date());
+  private isActive(booking: Booking) {
+    return booking.status === 'Approved' || booking.status === 'Pending';
+  }
+
+  canBook(date: string, start: string, end: string) {
+    if (date <= moveDate(this.today, 14) && date + ' ' + start >= campusClock.format(new Date())) {
+      return !this.bookings().some(booking => booking.date === date && this.isActive(booking) &&
+        booking.start.slice(0, 5) < end && start < booking.end.slice(0, 5));
+    }
+    return false;
   }
 
   openSlot(date: string, start: string, end: string) {

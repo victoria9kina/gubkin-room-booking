@@ -42,6 +42,14 @@ public class BookingRules(TimeProvider clock)
         return BookingStatus.Approved;
     }
 
+    public static void EnsureTeacherAvailable(IEnumerable<Booking> bookings, int userId,
+        DateOnly date, TimeOnly start, TimeOnly end)
+    {
+        if (bookings.Any(booking => booking.UserId == userId && booking.Date == date &&
+            Overlaps(booking, start, end)))
+            throw new ApiError(409, "У вас уже есть бронь на это время.");
+    }
+
     public static void ChangeStatus(Booking booking, BookingStatus target, int userId, Role role)
     {
         if (role != Role.Teacher || userId != booking.UserId)
@@ -60,9 +68,11 @@ public class BookingService(BookingDb db, BookingRules rules, TimeProvider clock
         await using var transaction = await db.Database.BeginTransactionAsync();
         var room = await db.BookableRooms.SingleOrDefaultAsync(room => room.Id == request.RoomId)
             ?? throw new ApiError(404, "Аудитория не найдена.");
-        var roomBookings = await db.Bookings
-            .Where(b => b.RoomId == room.Id && b.Date == request.Date).ToListAsync();
-        var status = rules.ValidateCreation(request, room, role, roomBookings);
+        var relevantBookings = await db.Bookings
+            .Where(b => b.Date == request.Date && (b.RoomId == room.Id || b.UserId == userId))
+            .ToListAsync();
+        var status = rules.ValidateCreation(request, room, role, relevantBookings.Where(b => b.RoomId == room.Id));
+        BookingRules.EnsureTeacherAvailable(relevantBookings, userId, request.Date, request.Start, request.End);
         var booking = new Booking
         {
             RoomId = room.Id, UserId = userId, Date = request.Date, Start = request.Start, End = request.End,
@@ -85,10 +95,11 @@ public class BookingService(BookingDb db, BookingRules rules, TimeProvider clock
         return booking;
     }
 
-    public async Task<Room[]> AvailableAsync(DateOnly date, TimeOnly start, TimeOnly end)
+    public async Task<Room[]> AvailableAsync(DateOnly date, TimeOnly start, TimeOnly end, int userId)
     {
         rules.ValidateSlot(date, start, end);
         var bookings = await db.Bookings.Where(b => b.Date == date).ToListAsync();
+        BookingRules.EnsureTeacherAvailable(bookings, userId, date, start, end);
         var busy = bookings.Where(b => BookingRules.Overlaps(b, start, end)).Select(b => b.RoomId).ToHashSet();
         return await db.BookableRooms.Where(room => !busy.Contains(room.Id)).OrderBy(room => room.Building).ThenBy(room => room.Number).ToArrayAsync();
     }

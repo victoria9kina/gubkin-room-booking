@@ -23,7 +23,7 @@ public class RoomsController(BookingDb db, BookingService bookings) : ApiControl
 
     [HttpGet("available")]
     public Task<Room[]> Available([BindRequired] DateOnly date, [BindRequired] TimeOnly start, [BindRequired] TimeOnly end) =>
-        bookings.AvailableAsync(date, start, end);
+        bookings.AvailableAsync(date, start, end, UserId);
 
     [HttpGet("{id:int}/schedule")]
     public async Task<Booking[]> Schedule(int id, [BindRequired] DateOnly date)

@@ -114,4 +114,22 @@ public class OverlapsTests
         var status = rules.ValidateCreation(request, room, Role.Teacher, existing);
         Assert.Equal(BookingStatus.Approved, status);
     }
+
+
+    [Fact]
+    public void Teacher_Cannot_Book_Another_Room_At_The_Same_Time()
+    {
+        var existing = ExistingBooking(2, new TimeOnly(10, 0), new TimeOnly(11, 0));
+        var error = Assert.Throws<ApiError>(() => BookingRules.EnsureTeacherAvailable(
+            [existing], existing.UserId, Tomorrow, new TimeOnly(10, 30), new TimeOnly(11, 30)));
+        Assert.Equal(409, error.Status);
+    }
+
+    [Fact]
+    public void Another_Teacher_Can_Book_At_The_Same_Time()
+    {
+        var existing = ExistingBooking(2, new TimeOnly(10, 0), new TimeOnly(11, 0));
+        BookingRules.EnsureTeacherAvailable([existing], existing.UserId + 1,
+            Tomorrow, existing.Start, existing.End);
+    }
 }
