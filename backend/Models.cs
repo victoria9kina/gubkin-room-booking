@@ -1,6 +1,6 @@
 namespace BookingApi;
 
-public enum RoomType { Lecture, Computer, Laboratory }
+public enum RoomType { Lecture, Computer, Laboratory, SportsHall }
 public enum Role { Student, Teacher, Admin }
 public enum BookingStatus { Pending, Approved, Rejected, Cancelled }
 

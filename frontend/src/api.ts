@@ -2,7 +2,7 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable, inject, signal } from '@angular/core';
 import { tap } from 'rxjs';
 
-export const types = { Lecture: 'Лекционная', Computer: 'Компьютерный класс', Laboratory: 'Лаборатория' };
+export const types = { Lecture: 'Лекционная', Computer: 'Компьютерный класс', Laboratory: 'Лаборатория', SportsHall: 'Спортзал' };
 export const statuses = {
   Pending: 'На рассмотрении', Approved: 'Подтверждена', Rejected: 'Отклонена', Cancelled: 'Отменена'
 };

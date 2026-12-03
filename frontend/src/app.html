@@ -129,7 +129,7 @@
       <label>Этаж
         <select name="floor" [ngModel]="floor()" (ngModelChange)="setFloor($event)" [disabled]="busy()" data-testid="room-floor">
           <option [ngValue]="null">Все этажи</option>
-          @for (number of floors(); track number) { <option [ngValue]="number">{{ number }} этаж</option> }
+          @for (number of floors(); track number) { <option [ngValue]="number">{{ floorLabel(number, building()) }}</option> }
         </select>
       </label>
     </div>
@@ -137,10 +137,10 @@
       <select name="room" required [(ngModel)]="roomId" [disabled]="busy()" data-testid="booking-room">
         <option [ngValue]="null">Выбрать аудиторию</option>
         @if (selectedRoom(); as chosen) {
-          @if (!filteredRooms().includes(chosen)) { <option [ngValue]="chosen.id">Ауд. {{ chosen.number }} · {{ chosen.building }}</option> }
+          @if (!filteredRooms().includes(chosen)) { <option [ngValue]="chosen.id">{{ chosen.number }} · {{ chosen.building }} · {{ floorLabel(chosen.floor, chosen.building) }}</option> }
         }
         @for (room of filteredRooms(); track room.id) {
-          <option [ngValue]="room.id">Ауд. {{ room.number }} · {{ room.building }} · {{ room.floor }} этаж · {{ types[room.type] }}</option>
+          <option [ngValue]="room.id">{{ room.number }} · {{ room.building }} · {{ floorLabel(room.floor, room.building) }} · {{ types[room.type] }}</option>
         }
       </select>
     </label>

@@ -20,14 +20,16 @@ public class BookingDb(DbContextOptions<BookingDb> options) : DbContext(options)
     }
 
     public IQueryable<Room> BookableRooms => Rooms.Where(room =>
-        room.Building == "Корпус 1" || room.Building == "Корпус 2");
+        room.Building == "Корпус 1" || room.Building == "Корпус 2" ||
+        room.Building == "Корпус 3" || room.Building == "Библиотека");
 
     public async Task SeedAsync()
     {
         await Database.EnsureCreatedAsync();
         await using var transaction = await Database.BeginTransactionAsync();
         var existing = await Rooms.ToDictionaryAsync(room => room.Number);
-        for (var building = 0; building <= 1; building++)
+        var buildings = new[] { "Корпус 1", "Корпус 2", "Корпус 3", "Библиотека" };
+        for (var building = 0; building < buildings.Length; building++)
         for (var floor = 1; floor <= 8; floor++)
         {
             // The first nine rooms in building 1 are technical; rooms ending in 00
@@ -36,19 +38,18 @@ public class BookingDb(DbContextOptions<BookingDb> options) : DbContext(options)
             var last = first == 0 ? 58 : 59;
             for (var suffix = first; suffix <= last; suffix++)
             {
-                var number = (building * 1000 + floor * 100 + suffix).ToString();
-                if (!existing.TryGetValue(number, out var room))
-                {
-                    room = new Room { Number = number, Building = "" };
-                    Rooms.Add(room);
-                }
-                room.Building = $"Корпус {building + 1}";
-                room.Floor = floor;
-                room.Type = (RoomType)(suffix % 3);
-                room.Capacity = room.Type == RoomType.Lecture ? 120 : room.Type == RoomType.Computer ? 25 : 20;
-                room.HasProjector = room.Type != RoomType.Laboratory;
+                var number = building == 3
+                    ? $"Б-{floor}{suffix:00}"
+                    : (building * 1000 + floor * 100 + suffix).ToString();
+                var type = (RoomType)(suffix % 3);
+                var capacity = type == RoomType.Lecture ? 120 : type == RoomType.Computer ? 25 : 20;
+                SaveRoom(number, buildings[building], floor, type, capacity);
             }
         }
+
+        SaveRoom("ЦА", "Корпус 1", -1, RoomType.Lecture, 120);
+        for (var hall = 1; hall <= 3; hall++)
+            SaveRoom($"Спортзал {hall}", "Корпус 2", -1, RoomType.SportsHall, 30);
 
         if (!await Users.AnyAsync(user => user.Login == "teacher"))
         {
@@ -58,6 +59,20 @@ public class BookingDb(DbContextOptions<BookingDb> options) : DbContext(options)
         }
         await SaveChangesAsync();
         await transaction.CommitAsync();
+
+        void SaveRoom(string number, string building, int floor, RoomType type, int capacity)
+        {
+            if (!existing.TryGetValue(number, out var room))
+            {
+                room = new Room { Number = number, Building = building };
+                Rooms.Add(room);
+            }
+            room.Building = building;
+            room.Floor = floor;
+            room.Type = type;
+            room.Capacity = capacity;
+            room.HasProjector = type is RoomType.Lecture or RoomType.Computer;
+        }
     }
 }
 

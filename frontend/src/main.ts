@@ -137,6 +137,10 @@ class BookingApp {
     this.loadAvailable();
   }
 
+  floorLabel(floor: number, building: string) {
+    return floor === -1 && building === 'Корпус 1' ? 'ЦА цокольный (−1)' : floor + ' этаж';
+  }
+
   setBuilding(building: string) {
     this.building.set(building);
     this.setFloor(null);
