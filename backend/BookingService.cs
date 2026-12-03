@@ -62,24 +62,27 @@ public class BookingRules(TimeProvider clock)
 
 public class BookingService(BookingDb db, BookingRules rules, TimeProvider clock)
 {
-    public async Task<Booking> CreateAsync(BookingRequest request, int userId, Role role)
+    public async Task<Booking> SaveAsync(BookingRequest request, int userId, Role role, int? bookingId = null)
     {
-        // SQLite reserves the write lock before the conflict check.
+        // Acquire the write lock before reading conflicts, including on edits.
         await using var transaction = await db.Database.BeginTransactionAsync();
+        var existing = bookingId is int id ? await GetEditableAsync(id, userId) : null;
         var room = await db.BookableRooms.SingleOrDefaultAsync(room => room.Id == request.RoomId)
             ?? throw new ApiError(404, "Аудитория не найдена.");
         var relevantBookings = await db.Bookings
-            .Where(b => b.Date == request.Date && (b.RoomId == room.Id || b.UserId == userId))
+            .Where(b => b.Id != bookingId && b.Date == request.Date && (b.RoomId == room.Id || b.UserId == userId))
             .ToListAsync();
         var status = rules.ValidateCreation(request, room, role, relevantBookings.Where(b => b.RoomId == room.Id));
         BookingRules.EnsureTeacherAvailable(relevantBookings, userId, request.Date, request.Start, request.End);
-        var booking = new Booking
-        {
-            RoomId = room.Id, UserId = userId, Date = request.Date, Start = request.Start, End = request.End,
-            Purpose = request.Purpose.Trim(), Attendees = request.Attendees, Status = status,
-            CreatedAt = clock.GetUtcNow()
-        };
-        db.Bookings.Add(booking);
+        var booking = existing ?? new Booking { UserId = userId, CreatedAt = clock.GetUtcNow(), Purpose = "" };
+        booking.RoomId = room.Id;
+        booking.Date = request.Date;
+        booking.Start = request.Start;
+        booking.End = request.End;
+        booking.Purpose = request.Purpose.Trim();
+        booking.Attendees = request.Attendees ?? existing?.Attendees ?? 1;
+        booking.Status = status;
+        if (existing is null) db.Bookings.Add(booking);
         await db.SaveChangesAsync();
         await transaction.CommitAsync();
         return booking;
@@ -95,13 +98,21 @@ public class BookingService(BookingDb db, BookingRules rules, TimeProvider clock
         return booking;
     }
 
-    public async Task<Room[]> AvailableAsync(DateOnly date, TimeOnly start, TimeOnly end, int userId)
+    public async Task<Room[]> AvailableAsync(DateOnly date, TimeOnly start, TimeOnly end, int userId, int? bookingId)
     {
         rules.ValidateSlot(date, start, end);
-        var bookings = await db.Bookings.Where(b => b.Date == date).ToListAsync();
+        if (bookingId is int id) await GetEditableAsync(id, userId);
+        var bookings = await db.Bookings.Where(b => b.Date == date && b.Id != bookingId).ToListAsync();
         BookingRules.EnsureTeacherAvailable(bookings, userId, date, start, end);
         var busy = bookings.Where(b => BookingRules.Overlaps(b, start, end)).Select(b => b.RoomId).ToHashSet();
         return await db.BookableRooms.Where(room => !busy.Contains(room.Id)).OrderBy(room => room.Building).ThenBy(room => room.Number).ToArrayAsync();
     }
 
+    private async Task<Booking> GetEditableAsync(int id, int userId)
+    {
+        var booking = await db.Bookings.FindAsync(id) ?? throw new ApiError(404, "Бронь не найдена.");
+        if (booking.UserId != userId) throw new ApiError(403, "Это бронь другого преподавателя.");
+        if (!BookingRules.IsActive(booking)) throw new ApiError(400, "Эту бронь изменить нельзя.");
+        return booking;
+    }
 }

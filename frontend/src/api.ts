@@ -1,4 +1,4 @@
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Injectable, inject, signal } from '@angular/core';
 import { tap } from 'rxjs';
 
@@ -24,7 +24,6 @@ export interface Booking {
   start: string;
   end: string;
   purpose: string;
-  attendees: number;
   status: keyof typeof statuses;
 }
 
@@ -39,7 +38,6 @@ interface Draft {
   start: string;
   end: string;
   purpose: string;
-  attendees: number;
 }
 
 @Injectable({ providedIn: 'root' })
@@ -56,22 +54,24 @@ export class BookingApi {
     return this.http.get<Room[]>('/api/rooms', this.auth());
   }
 
-  available(date: string, start: string, end: string) {
-    return this.http.get<Room[]>('/api/rooms/available', {
-      ...this.auth(), params: { date, start, end }
-    });
+  available(date: string, start: string, end: string, bookingId: number | null) {
+    let params = new HttpParams({ fromObject: { date, start, end } });
+    if (bookingId !== null) params = params.set('bookingId', bookingId);
+    return this.http.get<Room[]>('/api/rooms/available', { ...this.auth(), params });
   }
 
-  create(draft: Draft) {
-    return this.http.post<Booking>('/api/bookings', draft, this.auth());
+  save(draft: Draft, bookingId: number | null) {
+    return bookingId === null
+      ? this.http.post<Booking>('/api/bookings', draft, this.auth())
+      : this.http.put<Booking>(`/api/bookings/${bookingId}`, draft, this.auth());
   }
 
   bookings() {
     return this.http.get<Booking[]>('/api/bookings/my', this.auth());
   }
 
-  cancel(id: number) {
-    return this.http.post<Booking>(`/api/bookings/${id}/cancel`, null, this.auth());
+  delete(id: number) {
+    return this.http.delete<void>(`/api/bookings/${id}`, this.auth());
   }
 
   private auth() {

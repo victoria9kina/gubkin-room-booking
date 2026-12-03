@@ -52,6 +52,7 @@ class BookingApp {
   }));
   readonly rooms = signal<Room[]>([]);
   readonly bookings = signal<Booking[]>([]);
+  readonly visibleBookings = computed(() => this.bookings().filter(booking => booking.status !== 'Cancelled'));
   readonly calendar = computed(() => {
     const rows = new Map<string, Booking[]>();
     const days = new Set(this.days().map(day => day.date));
@@ -96,7 +97,8 @@ class BookingApp {
   end = '';
   roomId: number | null = null;
   purpose = '';
-  attendees: number | null = 1;
+  editingId: number | null = null;
+  deleting = signal<Booking | null>(null);
   selectedRoom() { return this.available().find(room => room.id === this.roomId); }
 
   signIn() {
@@ -117,11 +119,12 @@ class BookingApp {
     this.error.set('');
     this.page.set('calendar');
     this.week.set(this.currentWeek);
+    this.deleting.set(null);
   }
 
   nextWeek() { this.week.update(date => moveDate(date, 7)); }
 
-  private isActive(booking: Booking) {
+  isActive(booking: Booking) {
     return booking.status === 'Approved' || booking.status === 'Pending';
   }
 
@@ -133,17 +136,20 @@ class BookingApp {
     return false;
   }
 
-  openSlot(date: string, start: string, end: string) {
+  openSlot(date: string, start: string, end: string, booking?: Booking) {
+    this.editingId = booking?.id ?? null;
     this.date = date;
     this.start = start;
     this.end = end;
-    this.roomId = null;
-    this.purpose = '';
-    this.attendees = 1;
+    this.purpose = booking?.purpose ?? '';
     this.filter.set('');
     this.setBuilding('');
     this.dialog().nativeElement.showModal();
-    this.loadAvailable();
+    this.loadAvailable(booking?.roomId ?? null);
+  }
+
+  editBooking(booking: Booking) {
+    this.openSlot(booking.date, booking.start.slice(0, 5), booking.end.slice(0, 5), booking);
   }
 
   floorLabel(floor: number, building: string) {
@@ -160,39 +166,44 @@ class BookingApp {
     this.roomId = null;
   }
 
-  loadAvailable() {
+  loadAvailable(preferredRoom = this.roomId) {
     this.available.set([]);
     this.roomId = null;
     this.slotError.set('');
-    if (!this.end || !this.start) {
-      this.slotError.set('Укажи начало и окончание.');
+    if (!this.date || !this.end || !this.start) {
+      this.slotError.set('Укажи дату, начало и окончание.');
       return;
     }
-    this.run(this.api.available(this.date, this.start, this.end), rooms => {
+    this.run(this.api.available(this.date, this.start, this.end, this.editingId), rooms => {
       this.available.set(rooms);
       if (this.building() && !this.buildings().includes(this.building())) this.setBuilding('');
       const floor = this.floor();
       if (floor !== null && !this.floors().includes(floor)) this.setFloor(null);
+      if (rooms.some(room => room.id === preferredRoom)) this.roomId = preferredRoom;
     }, this.slotError);
   }
 
-  createBooking() {
+  saveBooking() {
     const room = this.selectedRoom();
-    if (!room || this.attendees === null || !this.purpose.trim()) return;
-    this.run(this.api.create({
+    if (!room || !this.purpose.trim()) return;
+    const editingId = this.editingId;
+    this.run(this.api.save({
       roomId: room.id, date: this.date, start: this.start, end: this.end,
-      purpose: this.purpose.trim(), attendees: this.attendees
-    }), booking => {
-      this.bookings.update(rows => [...rows, booking]);
-      this.notice.set('Аудитория ' + room.number + ' забронирована.');
+      purpose: this.purpose.trim()
+    }, editingId), booking => {
+      this.bookings.update(rows => editingId === null
+        ? [...rows, booking]
+        : rows.map(row => row.id === booking.id ? booking : row));
+      this.notice.set(editingId === null ? 'Аудитория ' + room.number + ' забронирована.' : 'Изменения сохранены.');
       this.dialog().nativeElement.close();
     }, this.slotError);
   }
 
-  cancel(id: number) {
-    this.run(this.api.cancel(id), booking => {
-      this.bookings.update(rows => rows.map(row => row.id === id ? booking : row));
-      this.notice.set('Бронь отменена.');
+  deleteBooking(id: number) {
+    this.run(this.api.delete(id), () => {
+      this.bookings.update(rows => rows.filter(row => row.id !== id));
+      this.deleting.set(null);
+      this.notice.set('Бронь удалена.');
     });
   }
 

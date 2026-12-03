@@ -49,10 +49,11 @@
                 @for (day of days(); track day.date) {
                   <td [class.closed]="day.closed">
                     @for (booking of calendar().get(day.date + '-' + slot.start) ?? []; track booking.id) {
-                      <div class="calendar-booking" [attr.data-testid]="'calendar-booking-' + booking.id">
+                      <button type="button" class="calendar-booking" [disabled]="busy()"
+                        [attr.data-testid]="'calendar-booking-' + booking.id" (click)="editBooking(booking)">
                         <strong>Ауд. {{ roomNames().get(booking.roomId) ?? booking.roomId }}</strong>
                         <span>{{ booking.start.slice(0, 5) }}–{{ booking.end.slice(0, 5) }} · {{ booking.purpose }}</span>
-                      </div>
+                      </button>
                     }
                     @if (!day.closed && canBook(day.date, slot.start, slot.end)) {
                       <button class="slot" type="button" [disabled]="busy()"
@@ -71,7 +72,7 @@
       <h1>Мои брони</h1>
       <div class="panel">
         <ul class="rows">
-          @for (booking of bookings(); track booking.id) {
+          @for (booking of visibleBookings(); track booking.id) {
             <li [attr.data-testid]="'booking-row-' + booking.id">
               <div>
                 <strong>Аудитория {{ roomNames().get(booking.roomId) ?? booking.roomId }}</strong>
@@ -80,8 +81,15 @@
               </div>
               <div class="actions">
                 <span class="status" data-testid="booking-status">{{ statuses[booking.status] }}</span>
-                @if (booking.status === 'Approved' || booking.status === 'Pending') {
-                  <button type="button" class="secondary" [disabled]="busy()" (click)="cancel(booking.id)" data-testid="cancel-booking">Отменить</button>
+                @if (isActive(booking)) {
+                  @if (deleting()?.id === booking.id) {
+                    <span>Удалить эту бронь?</span>
+                    <button type="button" class="danger" [disabled]="busy()" (click)="deleteBooking(booking.id)" data-testid="confirm-delete-booking">Да, удалить</button>
+                    <button type="button" class="secondary" [disabled]="busy()" (click)="deleting.set(null)">Оставить</button>
+                  } @else {
+                    <button type="button" class="secondary" [disabled]="busy()" (click)="editBooking(booking)" data-testid="edit-booking">Изменить</button>
+                    <button type="button" class="secondary danger" [disabled]="busy()" (click)="deleting.set(booking)" data-testid="delete-booking">Удалить</button>
+                  }
                 }
               </div>
             </li>
@@ -108,9 +116,17 @@
 
 <dialog #dialog aria-labelledby="slot-heading" data-testid="available-rooms-dialog">
   <div class="dialog-heading">
-    <div><h2 id="slot-heading">Свободные аудитории</h2><p class="muted">{{ date }}</p></div>
+    <div><h2 id="slot-heading">{{ editingId === null ? 'Свободные аудитории' : 'Изменить бронь' }}</h2>
+      @if (editingId === null) { <p class="muted">{{ date }}</p> }
+    </div>
     <button type="button" class="secondary" aria-label="Закрыть" (click)="dialog.close()" data-testid="close-slot">×</button>
   </div>
+  @if (editingId !== null) {
+    <label>Дата
+      <input type="date" [min]="today" [disabled]="busy()" [ngModel]="date"
+        (ngModelChange)="date = $event; loadAvailable()" data-testid="booking-date">
+    </label>
+  }
   <div class="times">
     <label>Начало <input type="time" min="08:30" max="21:00" step="900" [disabled]="busy()" [ngModel]="start"
       (ngModelChange)="start = $event; loadAvailable()" data-testid="booking-start"></label>
@@ -119,7 +135,7 @@
   </div>
   @if (slotError()) { <p class="feedback error" role="alert" data-testid="api-error">{{ slotError() }}</p> }
   @if (busy()) { <p role="status">Загрузка…</p> }
-  <form #draft="ngForm" (ngSubmit)="createBooking()">
+  <form #draft="ngForm" (ngSubmit)="saveBooking()">
     <label>Поиск аудитории
       <input name="roomSearch" type="search" [ngModel]="filter()" (ngModelChange)="filter.set($event)" placeholder="Номер, корпус или тип" data-testid="room-search">
     </label>
@@ -149,12 +165,9 @@
       </select>
     </label>
     @if (!filteredRooms().length && !busy() && !slotError()) { <p class="muted" data-testid="rooms-empty">Подходящих свободных аудиторий нет.</p> }
-    @if (selectedRoom(); as room) {
+    @if (selectedRoom()) {
       <label>Цель <input name="purpose" required [(ngModel)]="purpose" data-testid="booking-purpose"></label>
-      <label>Количество человек
-        <input name="attendees" type="number" min="1" [max]="room.capacity" required [(ngModel)]="attendees" data-testid="booking-attendees">
-      </label>
-      <button [disabled]="draft.invalid || busy() || !purpose.trim()" data-testid="booking-submit">Забронировать</button>
+      <button [disabled]="draft.invalid || busy() || !purpose.trim()" data-testid="booking-submit">{{ editingId === null ? 'Забронировать' : 'Сохранить' }}</button>
     }
   </form>
 </dialog>

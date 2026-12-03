@@ -22,8 +22,8 @@ public class RoomsController(BookingDb db, BookingService bookings) : ApiControl
         ?? throw new ApiError(404, "Аудитория не найдена.");
 
     [HttpGet("available")]
-    public Task<Room[]> Available([BindRequired] DateOnly date, [BindRequired] TimeOnly start, [BindRequired] TimeOnly end) =>
-        bookings.AvailableAsync(date, start, end, UserId);
+    public Task<Room[]> Available([BindRequired] DateOnly date, [BindRequired] TimeOnly start, [BindRequired] TimeOnly end, int? bookingId) =>
+        bookings.AvailableAsync(date, start, end, UserId, bookingId);
 
     [HttpGet("{id:int}/schedule")]
     public async Task<Booking[]> Schedule(int id, [BindRequired] DateOnly date)

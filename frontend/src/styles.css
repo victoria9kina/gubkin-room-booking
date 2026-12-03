@@ -111,3 +111,19 @@ dialog { width: min(94vw, 560px); max-height: 90vh; overflow: auto; border: 1px 
 dialog::backdrop { background: rgb(12 23 38 / 40%); }
 .dialog-heading { justify-content: space-between; margin-bottom: 1rem; }
 dialog form { margin-top: 1rem; }
+
+
+button.calendar-booking {
+  width: 100%;
+  text-align: start;
+  border-color: transparent;
+  color: #172742;
+  font-weight: normal;
+}
+button.calendar-booking:not(:disabled):hover {
+  background: #ccdcfa;
+  border-color: var(--accent-border);
+}
+button.danger { background: #ac2537; border-color: #ac2537; color: #fff; }
+button.danger:not(:disabled):hover { background: #8d1d2c; border-color: #8d1d2c; color: #fff; }
+button.secondary.danger { background: var(--surface); color: #ac2537; }
