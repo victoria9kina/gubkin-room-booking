@@ -13,98 +13,35 @@ public class StatusChangeTests
     };
 
     [Fact]
-    public void Admin_Approves_Pending_Booking()
+    public void Teacher_Cancels_Own_Booking()
     {
-        var booking = AnyBooking(BookingStatus.Pending);
-        BookingRules.ChangeStatus(booking, BookingStatus.Approved, 99, Role.Admin);
+        var booking = AnyBooking(BookingStatus.Approved);
+        BookingRules.ChangeStatus(booking, BookingStatus.Cancelled, 7, Role.Teacher);
+        Assert.Equal(BookingStatus.Cancelled, booking.Status);
+    }
+
+    [Theory]
+    [InlineData(8, Role.Teacher)]
+    [InlineData(7, Role.Student)]
+    [InlineData(99, Role.Admin)]
+    public void Only_The_Teacher_Who_Booked_Can_Cancel(int userId, Role role)
+    {
+        var booking = AnyBooking(BookingStatus.Approved);
+        var error = Assert.Throws<ApiError>(() =>
+            BookingRules.ChangeStatus(booking, BookingStatus.Cancelled, userId, role));
+        Assert.Equal(403, error.Status);
         Assert.Equal(BookingStatus.Approved, booking.Status);
     }
 
-    [Fact]
-    public void Admin_Rejects_Pending_Booking()
+    [Theory]
+    [InlineData(BookingStatus.Cancelled)]
+    [InlineData(BookingStatus.Rejected)]
+    public void Inactive_Booking_Cannot_Be_Cancelled(BookingStatus status)
     {
-        var booking = AnyBooking(BookingStatus.Pending);
-        BookingRules.ChangeStatus(booking, BookingStatus.Rejected, 99, Role.Admin);
-        Assert.Equal(BookingStatus.Rejected, booking.Status);
-    }
-
-    [Fact]
-    public void NonOwner_Student_Cannot_Approve()
-    {
-        var booking = AnyBooking(BookingStatus.Pending);
+        var booking = AnyBooking(status);
         var error = Assert.Throws<ApiError>(() =>
-            BookingRules.ChangeStatus(booking, BookingStatus.Approved, 8, Role.Student));
-        Assert.Equal(403, error.Status);
-        Assert.Equal(BookingStatus.Pending, booking.Status);
-    }
-
-    [Fact]
-    public void Teacher_Cannot_Approve()
-    {
-        var booking = AnyBooking(BookingStatus.Pending);
-        var error = Assert.Throws<ApiError>(() =>
-            BookingRules.ChangeStatus(booking, BookingStatus.Approved, 8, Role.Teacher));
-        Assert.Equal(403, error.Status);
-    }
-
-    [Fact]
-    public void Owner_Student_Cancels_Own_Booking()
-    {
-        var booking = AnyBooking(BookingStatus.Pending);
-        BookingRules.ChangeStatus(booking, BookingStatus.Cancelled, 7, Role.Student);
-        Assert.Equal(BookingStatus.Cancelled, booking.Status);
-    }
-
-    [Fact]
-    public void NonOwner_Student_Cannot_Cancel()
-    {
-        var booking = AnyBooking(BookingStatus.Pending);
-        var error = Assert.Throws<ApiError>(() =>
-            BookingRules.ChangeStatus(booking, BookingStatus.Cancelled, 8, Role.Student));
-        Assert.Equal(403, error.Status);
-    }
-
-    [Fact]
-    public void Admin_Cancels_Foreign_Booking()
-    {
-        var booking = AnyBooking(BookingStatus.Approved);
-        BookingRules.ChangeStatus(booking, BookingStatus.Cancelled, 99, Role.Admin);
-        Assert.Equal(BookingStatus.Cancelled, booking.Status);
-    }
-
-    [Fact]
-    public void Cancelled_Booking_Cannot_Be_Approved()
-    {
-        var booking = AnyBooking(BookingStatus.Cancelled);
-        var error = Assert.Throws<ApiError>(() =>
-            BookingRules.ChangeStatus(booking, BookingStatus.Approved, 99, Role.Admin));
+            BookingRules.ChangeStatus(booking, BookingStatus.Cancelled, 7, Role.Teacher));
         Assert.Equal(400, error.Status);
-    }
-
-    [Fact]
-    public void Rejected_Booking_Cannot_Be_Approved()
-    {
-        var booking = AnyBooking(BookingStatus.Rejected);
-        var error = Assert.Throws<ApiError>(() =>
-            BookingRules.ChangeStatus(booking, BookingStatus.Approved, 99, Role.Admin));
-        Assert.Equal(400, error.Status);
-    }
-
-    [Fact]
-    public void Approved_Booking_Cannot_Be_Approved_Again()
-    {
-        var booking = AnyBooking(BookingStatus.Approved);
-        var error = Assert.Throws<ApiError>(() =>
-            BookingRules.ChangeStatus(booking, BookingStatus.Approved, 99, Role.Admin));
-        Assert.Equal(400, error.Status);
-    }
-
-    [Fact]
-    public void Owner_Cannot_Cancel_Already_Cancelled()
-    {
-        var booking = AnyBooking(BookingStatus.Cancelled);
-        var error = Assert.Throws<ApiError>(() =>
-            BookingRules.ChangeStatus(booking, BookingStatus.Cancelled, 7, Role.Student));
-        Assert.Equal(400, error.Status);
+        Assert.Equal(status, booking.Status);
     }
 }

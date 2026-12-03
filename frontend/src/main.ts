@@ -1,9 +1,30 @@
 import { HttpErrorResponse, provideHttpClient } from '@angular/common/http';
-import { Component, inject, signal } from '@angular/core';
+import { Component, ElementRef, computed, inject, signal, viewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { bootstrapApplication } from '@angular/platform-browser';
-import { Observable } from 'rxjs';
-import { Booking, BookingApi, Room, roles, statuses, types } from './api';
+import { Observable, forkJoin } from 'rxjs';
+import { Booking, BookingApi, Room, statuses, types } from './api';
+
+const campusClock = new Intl.DateTimeFormat('sv-SE', {
+  timeZone: 'Europe/Moscow', dateStyle: 'short', timeStyle: 'short'
+});
+const weekDays = ['Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота', 'Воскресенье'];
+
+function moveDate(date: string, days: number) {
+  const utc = new Date(date + 'T12:00:00Z');
+  utc.setUTCDate(utc.getUTCDate() + days);
+  return utc.toISOString().slice(0, 10);
+}
+
+function monday(date: string) {
+  const day = new Date(date + 'T12:00:00Z').getUTCDay();
+  return moveDate(date, -((day + 6) % 7));
+}
+
+function clockTime(minutes: number) {
+  const hours = String(Math.floor(minutes / 60)).padStart(2, '0');
+  return hours + ':' + String(minutes % 60).padStart(2, '0');
+}
 
 @Component({
   selector: 'booking-app',
@@ -12,142 +33,146 @@ import { Booking, BookingApi, Room, roles, statuses, types } from './api';
 })
 class BookingApp {
   readonly api = inject(BookingApi);
-  readonly roles = roles;
   readonly types = types;
   readonly statuses = statuses;
-  readonly roomTypes = Object.keys(types) as (keyof typeof types)[];
-  readonly page = signal<'rooms' | 'room' | 'bookings'>('rooms');
+  readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
+  readonly page = signal<'calendar' | 'bookings'>('calendar');
+  readonly today = campusClock.format(new Date()).slice(0, 10);
+  readonly week = signal(monday(this.today));
+  readonly days = computed(() => weekDays.map((name, index) => {
+    const date = moveDate(this.week(), index);
+    return { name, date, label: date.slice(8, 10) + '.' + date.slice(5, 7), closed: index === 6 };
+  }));
+  readonly slots = Array.from({ length: 26 }, (_, index) => ({
+    start: clockTime(480 + index * 30), end: clockTime(510 + index * 30)
+  }));
   readonly rooms = signal<Room[]>([]);
-  readonly roomNames = signal<Record<number, string>>({});
-  readonly selected = signal<Room | null>(null);
-  readonly schedule = signal<Booking[]>([]);
   readonly bookings = signal<Booking[]>([]);
-  readonly error = signal('');
-  readonly notice = signal('');
+  readonly calendar = computed(() => {
+    const rows = new Map<string, Booking[]>();
+    const days = new Set(this.days().map(day => day.date));
+    for (const booking of this.bookings()) {
+      if (!days.has(booking.date) || booking.status !== 'Approved') continue;
+      for (const slot of this.slots) {
+        if (booking.start.slice(0, 5) >= slot.end || slot.start >= booking.end.slice(0, 5)) continue;
+        const key = booking.date + '-' + slot.start;
+        const items = rows.get(key) ?? [];
+        items.push(booking);
+        rows.set(key, items);
+      }
+    }
+    return rows;
+  });
+  readonly roomNames = computed(() => new Map(this.rooms().map(room => [room.id, room.number])));
+  readonly available = signal<Room[]>([]);
+  readonly filter = signal('');
+  readonly filteredRooms = computed(() => {
+    const query = this.filter().trim().toLowerCase();
+    return this.available().filter(room =>
+      (room.number + ' ' + room.building + ' ' + types[room.type]).toLowerCase().includes(query));
+  });
   readonly busy = signal(false);
-  readonly today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Moscow' }).format(new Date());
+  readonly error = signal('');
+  readonly slotError = signal('');
+  readonly notice = signal('');
   login = '';
   password = '';
-  capacity: number | null = null;
-  type = '';
-  projector = '';
-  date = this.today;
+  date = '';
   start = '';
   end = '';
+  roomId: number | null = null;
   purpose = '';
   attendees: number | null = 1;
+  selectedRoom() { return this.available().find(room => room.id === this.roomId); }
 
   signIn() {
-    if (!this.login.trim() || !this.password) return;
     this.run(this.api.login(this.login.trim(), this.password), () => {
       this.password = '';
-      this.roomsPage();
-    }, true);
+      this.run(forkJoin({ rooms: this.api.rooms(), bookings: this.api.bookings() }), result => {
+        this.rooms.set(result.rooms);
+        this.bookings.set(result.bookings);
+      });
+    }, this.error, true);
   }
 
   signOut() {
     this.api.session.set(null);
-    this.password = '';
     this.rooms.set([]);
-    this.roomNames.set({});
-    this.selected.set(null);
     this.bookings.set([]);
-    this.schedule.set([]);
-    this.capacity = null;
-    this.type = '';
-    this.projector = '';
+    this.notice.set('');
     this.error.set('');
-    this.notice.set('');
-    this.page.set('rooms');
+    this.page.set('calendar');
+    this.week.set(monday(this.today));
   }
 
-  roomsPage() {
-    this.page.set('rooms');
-    this.notice.set('');
-    this.run(this.api.rooms(this.capacity, this.type, this.projector), rooms => {
-      this.rooms.set(rooms);
-      this.rememberRooms(rooms);
-    });
+  moveWeek(by: number) { this.week.update(date => moveDate(date, by * 7)); }
+
+  canBook(date: string, start: string) {
+    return date <= moveDate(this.today, 14) && date + ' ' + start >= campusClock.format(new Date());
   }
 
-  roomPage(room: Room) {
-    this.selected.set(room);
-    this.page.set('room');
-    this.date = this.today;
-    this.start = this.end = this.purpose = '';
+  openSlot(date: string, start: string, end: string) {
+    this.date = date;
+    this.start = start;
+    this.end = end;
+    this.roomId = null;
+    this.purpose = '';
     this.attendees = 1;
-    this.notice.set('');
-    this.loadSchedule();
+    this.filter.set('');
+    this.dialog().nativeElement.showModal();
+    this.loadAvailable();
   }
 
-  loadSchedule() {
-    this.schedule.set([]);
-    this.error.set('');
-    const room = this.selected();
-    if (room && this.date) {
-      this.run(this.api.schedule(room.id, this.date), rows => this.schedule.set(rows));
+  loadAvailable() {
+    this.available.set([]);
+    this.roomId = null;
+    this.slotError.set('');
+    if (!this.end || !this.start) {
+      this.slotError.set('Укажи начало и окончание.');
+      return;
     }
+    this.run(this.api.available(this.date, this.start, this.end), rooms => this.available.set(rooms), this.slotError);
   }
 
   createBooking() {
-    const room = this.selected();
-    const attendees = this.attendees;
-    if (!room || attendees === null) return;
-    this.notice.set('');
-    this.error.set('');
-    const minutes = (time: string) => Number(time.slice(0, 2)) * 60 + Number(time.slice(3, 5));
-    const start = minutes(this.start);
-    const end = minutes(this.end);
-    if (!this.date || !this.start || !this.end || !this.purpose.trim() ||
-        !Number.isInteger(attendees) || attendees < 1 || attendees > room.capacity ||
-        start < 480 || end > 1260 || start % 15 !== 0 || end % 15 !== 0 ||
-        end - start < 30 || end - start > 240) {
-      this.error.set('Проверьте время, цель и количество участников.');
-      return;
-    }
+    const room = this.selectedRoom();
+    if (!room || this.attendees === null || !this.purpose.trim()) return;
     this.run(this.api.create({
       roomId: room.id, date: this.date, start: this.start, end: this.end,
-      purpose: this.purpose.trim(), attendees
+      purpose: this.purpose.trim(), attendees: this.attendees
     }), booking => {
-      this.notice.set('Бронь создана. Статус: ' + statuses[booking.status] + '.');
-      this.loadSchedule();
-    });
+      this.bookings.update(rows => [...rows, booking]);
+      this.notice.set('Аудитория ' + room.number + ' забронирована.');
+      this.dialog().nativeElement.close();
+    }, this.slotError);
   }
 
-  bookingsPage() {
-    this.page.set('bookings');
-    this.notice.set('');
-    this.bookings.set([]);
-    this.run(this.api.bookings(this.api.session()?.user.role === 'Admin'), rows => this.bookings.set(rows));
-  }
-
-  changeBooking(id: number, action: 'approve' | 'reject' | 'cancel') {
-    this.notice.set('');
-    this.run(this.api.changeBooking(id, action), booking => {
+  cancel(id: number) {
+    this.run(this.api.cancel(id), booking => {
       this.bookings.update(rows => rows.map(row => row.id === id ? booking : row));
-      this.notice.set('Статус изменён: ' + statuses[booking.status] + '.');
+      this.notice.set('Бронь отменена.');
     });
   }
 
-  private rememberRooms(rooms: Room[]) {
-    const names = Object.fromEntries(rooms.map(room => [room.id, room.number]));
-    this.roomNames.update(previous => ({ ...previous, ...names }));
-  }
-
-  private run<T>(request: Observable<T>, onSuccess: (value: T) => void, signingIn = false) {
+  private run<T>(request: Observable<T>, success: (value: T) => void, target = this.error, signingIn = false) {
     if (this.busy()) return;
-    this.error.set('');
+    target.set('');
     this.busy.set(true);
     request.subscribe({
       next: value => {
         this.busy.set(false);
-        onSuccess(value);
+        success(value);
       },
       error: (error: HttpErrorResponse) => {
         this.busy.set(false);
-        if (error.status === 401 && !signingIn) this.signOut();
-        this.error.set(error.error?.detail || error.error?.title ||
-          (error.status === 0 || error.status >= 500 ? 'Сервер недоступен. Попробуйте ещё раз.' : 'Запрос не выполнен.'));
+        const message = error.error?.detail || error.error?.title || 'Запрос не выполнен. Попробуй ещё раз.';
+        if (error.status === 401 && !signingIn) {
+          this.dialog().nativeElement.close();
+          this.signOut();
+          this.error.set(message);
+        } else {
+          target.set(message);
+        }
       }
     });
   }

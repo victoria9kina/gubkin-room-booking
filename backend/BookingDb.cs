@@ -19,49 +19,42 @@ public class BookingDb(DbContextOptions<BookingDb> options) : DbContext(options)
             .OnDelete(DeleteBehavior.Restrict);
     }
 
-    public async Task SeedAsync(TimeProvider clock)
+    public IQueryable<Room> BookableRooms => Rooms.Where(room =>
+        room.Building == "Корпус 1" || room.Building == "Корпус 2");
+
+    public async Task SeedAsync()
     {
         await Database.EnsureCreatedAsync();
-        if (await Users.AnyAsync()) return;
-
-        var rooms = Enumerable.Range(1, 10).Select(i => new Room
-        {
-            Number = (100 + i).ToString(),
-            Building = i <= 5 ? "Главный корпус" : "Учебный корпус",
-            Floor = 1,
-            Capacity = 15 + i * 5,
-            Type = (RoomType)((i - 1) % 3),
-            HasProjector = i % 2 == 1
-        }).ToArray();
-        var users = new[]
-        {
-            new User { Login = "admin", Name = "Администратор", Role = Role.Admin },
-            new User { Login = "student1", Name = "Студент 1", Role = Role.Student },
-            new User { Login = "student2", Name = "Студент 2", Role = Role.Student },
-            new User { Login = "teacher", Name = "Преподаватель", Role = Role.Teacher }
-        };
-        var passwords = new[] { "admin123", "student123", "student123", "teacher123" };
-        var hasher = new PasswordHasher<User>();
-        for (var i = 0; i < users.Length; i++)
-            users[i].PasswordHash = hasher.HashPassword(users[i], passwords[i]);
-
         await using var transaction = await Database.BeginTransactionAsync();
-        AddRange(rooms);
-        AddRange(users);
-        await SaveChangesAsync();
-        var now = clock.GetUtcNow();
-        var date = CampusTime.Date(now).AddDays(1);
-        for (var i = 0; i < 3; i++)
+        var existing = await Rooms.ToDictionaryAsync(room => room.Number);
+        for (var building = 0; building <= 1; building++)
+        for (var floor = 1; floor <= 8; floor++)
         {
-            if (date.DayOfWeek == DayOfWeek.Sunday) date = date.AddDays(1);
-            Bookings.Add(new Booking
+            // The first nine rooms in building 1 are technical; rooms ending in 00
+            // are included on the floors where they are known from the numbering.
+            var first = building == 0 && floor == 1 ? 9 : building == 1 && (floor == 1 || floor == 7) ? 0 : 1;
+            var last = first == 0 ? 58 : 59;
+            for (var suffix = first; suffix <= last; suffix++)
             {
-                RoomId = rooms[i].Id, UserId = users[i + 1].Id, Date = date,
-                Start = new TimeOnly(10, 0), End = new TimeOnly(11, 0),
-                Purpose = "Учебное занятие", Attendees = 10,
-                Status = i == 2 ? BookingStatus.Approved : BookingStatus.Pending, CreatedAt = now
-            });
-            date = date.AddDays(1);
+                var number = (building * 1000 + floor * 100 + suffix).ToString();
+                if (!existing.TryGetValue(number, out var room))
+                {
+                    room = new Room { Number = number, Building = "" };
+                    Rooms.Add(room);
+                }
+                room.Building = $"Корпус {building + 1}";
+                room.Floor = floor;
+                room.Type = (RoomType)(suffix % 3);
+                room.Capacity = room.Type == RoomType.Lecture ? 120 : room.Type == RoomType.Computer ? 25 : 20;
+                room.HasProjector = room.Type != RoomType.Laboratory;
+            }
+        }
+
+        if (!await Users.AnyAsync(user => user.Login == "teacher"))
+        {
+            var teacher = new User { Login = "teacher", Name = "Преподаватель", Role = Role.Teacher };
+            teacher.PasswordHash = new PasswordHasher<User>().HashPassword(teacher, "teacher123");
+            Users.Add(teacher);
         }
         await SaveChangesAsync();
         await transaction.CommitAsync();

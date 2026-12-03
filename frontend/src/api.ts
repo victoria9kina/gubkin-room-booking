@@ -1,8 +1,7 @@
-import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable, inject, signal } from '@angular/core';
 import { tap } from 'rxjs';
 
-export const roles = { Student: 'Студент', Teacher: 'Преподаватель', Admin: 'Администратор' };
 export const types = { Lecture: 'Лекционная', Computer: 'Компьютерный класс', Laboratory: 'Лаборатория' };
 export const statuses = {
   Pending: 'На рассмотрении', Approved: 'Подтверждена', Rejected: 'Отклонена', Cancelled: 'Отменена'
@@ -31,7 +30,7 @@ export interface Booking {
 
 interface Session {
   token: string;
-  user: { name: string; role: keyof typeof roles };
+  user: { name: string; role: 'Teacher' };
 }
 
 interface Draft {
@@ -53,28 +52,26 @@ export class BookingApi {
       .pipe(tap(session => this.session.set(session)));
   }
 
-  rooms(capacity: number | null = null, type = '', projector = '') {
-    let params = new HttpParams();
-    if (capacity !== null) params = params.set('minCapacity', capacity);
-    if (type) params = params.set('type', type);
-    if (projector) params = params.set('projector', projector);
-    return this.http.get<Room[]>('/api/rooms', { ...this.auth(), params });
+  rooms() {
+    return this.http.get<Room[]>('/api/rooms', this.auth());
   }
 
-  schedule(roomId: number, date: string) {
-    return this.http.get<Booking[]>(`/api/rooms/${roomId}/schedule`, { ...this.auth(), params: { date } });
+  available(date: string, start: string, end: string) {
+    return this.http.get<Room[]>('/api/rooms/available', {
+      ...this.auth(), params: { date, start, end }
+    });
   }
 
   create(draft: Draft) {
     return this.http.post<Booking>('/api/bookings', draft, this.auth());
   }
 
-  bookings(admin: boolean) {
-    return this.http.get<Booking[]>(admin ? '/api/bookings' : '/api/bookings/my', this.auth());
+  bookings() {
+    return this.http.get<Booking[]>('/api/bookings/my', this.auth());
   }
 
-  changeBooking(id: number, action: 'approve' | 'reject' | 'cancel') {
-    return this.http.post<Booking>(`/api/bookings/${id}/${action}`, null, this.auth());
+  cancel(id: number) {
+    return this.http.post<Booking>(`/api/bookings/${id}/cancel`, null, this.auth());
   }
 
   private auth() {

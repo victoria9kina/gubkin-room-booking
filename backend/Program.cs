@@ -14,7 +14,6 @@ builder.Services.AddDbContext<BookingDb>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("Booking")));
 builder.Services.AddScoped<BookingRules>();
 builder.Services.AddScoped<BookingService>();
-builder.Services.AddScoped<RoomService>();
 builder.Services.AddProblemDetails();
 builder.Services.AddControllers().AddJsonOptions(options =>
     options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter(allowIntegerValues: false)))
@@ -37,7 +36,7 @@ var app = builder.Build();
 await using (var scope = app.Services.CreateAsyncScope())
 {
     await scope.ServiceProvider.GetRequiredService<BookingDb>()
-        .SeedAsync(scope.ServiceProvider.GetRequiredService<TimeProvider>());
+        .SeedAsync();
 }
 app.Use(async (context, next) =>
 {

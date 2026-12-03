@@ -16,7 +16,7 @@ public class AuthController(BookingDb db, SigningCredentials signing, TimeProvid
     {
         var user = await db.Users.SingleOrDefaultAsync(u => u.Login == request.Login.Trim());
         var hasher = new PasswordHasher<User>();
-        if (user is null || hasher.VerifyHashedPassword(user, user.PasswordHash, request.Password) ==
+        if (user is null || user.Role != Role.Teacher || hasher.VerifyHashedPassword(user, user.PasswordHash, request.Password) ==
             PasswordVerificationResult.Failed)
             throw new ApiError(401, "Неверный логин или пароль.");
 

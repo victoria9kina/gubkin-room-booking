@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace BookingApi;
 
-[Authorize]
+[Authorize(Roles = "Teacher")]
 [ApiController]
 public abstract class ApiControllerBase : ControllerBase
 {

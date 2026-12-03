@@ -39,7 +39,7 @@ public class OverlapsTests
         var existing = new[] { ExistingBooking(room.Id, new TimeOnly(10, 0), new TimeOnly(11, 0)) };
         var request = AnyRequest(room.Id, new TimeOnly(9, 0), new TimeOnly(12, 0));
         var error = Assert.Throws<ApiError>(() =>
-            rules.ValidateCreation(request, room, Role.Student, existing, []));
+            rules.ValidateCreation(request, room, Role.Teacher, existing));
         Assert.Equal(409, error.Status);
     }
 
@@ -51,7 +51,7 @@ public class OverlapsTests
         var existing = new[] { ExistingBooking(room.Id, new TimeOnly(10, 0), new TimeOnly(12, 0)) };
         var request = AnyRequest(room.Id, new TimeOnly(9, 0), new TimeOnly(11, 0));
         var error = Assert.Throws<ApiError>(() =>
-            rules.ValidateCreation(request, room, Role.Student, existing, []));
+            rules.ValidateCreation(request, room, Role.Teacher, existing));
         Assert.Equal(409, error.Status);
     }
 
@@ -63,7 +63,7 @@ public class OverlapsTests
         var existing = new[] { ExistingBooking(room.Id, new TimeOnly(10, 0), new TimeOnly(12, 0)) };
         var request = AnyRequest(room.Id, new TimeOnly(11, 0), new TimeOnly(13, 0));
         var error = Assert.Throws<ApiError>(() =>
-            rules.ValidateCreation(request, room, Role.Student, existing, []));
+            rules.ValidateCreation(request, room, Role.Teacher, existing));
         Assert.Equal(409, error.Status);
     }
 
@@ -74,8 +74,8 @@ public class OverlapsTests
         var room = AnyRoom();
         var existing = new[] { ExistingBooking(room.Id, new TimeOnly(10, 0), new TimeOnly(11, 0)) };
         var request = AnyRequest(room.Id, new TimeOnly(11, 0), new TimeOnly(12, 0));
-        var status = rules.ValidateCreation(request, room, Role.Student, existing, []);
-        Assert.Equal(BookingStatus.Pending, status);
+        var status = rules.ValidateCreation(request, room, Role.Teacher, existing);
+        Assert.Equal(BookingStatus.Approved, status);
     }
 
     [Fact]
@@ -85,8 +85,8 @@ public class OverlapsTests
         var room = AnyRoom();
         var existing = new[] { ExistingBooking(room.Id, new TimeOnly(11, 0), new TimeOnly(12, 0)) };
         var request = AnyRequest(room.Id, new TimeOnly(10, 0), new TimeOnly(11, 0));
-        var status = rules.ValidateCreation(request, room, Role.Student, existing, []);
-        Assert.Equal(BookingStatus.Pending, status);
+        var status = rules.ValidateCreation(request, room, Role.Teacher, existing);
+        Assert.Equal(BookingStatus.Approved, status);
     }
 
     [Fact]
@@ -98,8 +98,8 @@ public class OverlapsTests
             ExistingBooking(room.Id, new TimeOnly(10, 0), new TimeOnly(11, 0), BookingStatus.Cancelled)
         };
         var request = AnyRequest(room.Id, new TimeOnly(10, 0), new TimeOnly(11, 0));
-        var status = rules.ValidateCreation(request, room, Role.Student, existing, []);
-        Assert.Equal(BookingStatus.Pending, status);
+        var status = rules.ValidateCreation(request, room, Role.Teacher, existing);
+        Assert.Equal(BookingStatus.Approved, status);
     }
 
     [Fact]
@@ -111,7 +111,7 @@ public class OverlapsTests
             ExistingBooking(room.Id, new TimeOnly(10, 0), new TimeOnly(11, 0), BookingStatus.Rejected)
         };
         var request = AnyRequest(room.Id, new TimeOnly(10, 0), new TimeOnly(11, 0));
-        var status = rules.ValidateCreation(request, room, Role.Student, existing, []);
-        Assert.Equal(BookingStatus.Pending, status);
+        var status = rules.ValidateCreation(request, room, Role.Teacher, existing);
+        Assert.Equal(BookingStatus.Approved, status);
     }
 }
