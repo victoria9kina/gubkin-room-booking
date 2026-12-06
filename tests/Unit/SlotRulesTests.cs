@@ -63,4 +63,30 @@ public class SlotRulesTests
             rules.ValidateSlot(Tomorrow, new TimeOnly(10, 5), new TimeOnly(11, 0)));
         Assert.Equal(400, error.Status);
     }
+    [Fact]
+    public void Duration_29_Minutes_Is_Rejected()
+    {
+        var rules = RulesAtFixedCampusTime();
+        var error = Assert.Throws<ApiError>(() =>
+            rules.ValidateSlot(Tomorrow, new TimeOnly(10, 0), new TimeOnly(10, 29)));
+        Assert.Equal(400, error.Status);
+    }
+
+    [Fact]
+    public void Duration_4_Hours_1_Minute_Is_Rejected()
+    {
+        var rules = RulesAtFixedCampusTime();
+        var error = Assert.Throws<ApiError>(() =>
+            rules.ValidateSlot(Tomorrow, new TimeOnly(10, 0), new TimeOnly(14, 1)));
+        Assert.Equal(400, error.Status);
+    }
+
+    [Fact]
+    public void End_Off_15_Minute_Grid_Is_Rejected()
+    {
+        var rules = RulesAtFixedCampusTime();
+        var error = Assert.Throws<ApiError>(() =>
+            rules.ValidateSlot(Tomorrow, new TimeOnly(10, 0), new TimeOnly(11, 5)));
+        Assert.Equal(400, error.Status);
+    }
 }

@@ -73,4 +73,41 @@ public class WindowRulesTests
         var rules = CreateRules();
         rules.ValidateSlot(Plus14Days, new TimeOnly(10, 0), new TimeOnly(11, 0));
     }
+    [Fact]
+    public void Start_At_08_29_Is_Rejected()
+    {
+        var rules = CreateRules();
+        var error = Assert.Throws<ApiError>(() =>
+            rules.ValidateSlot(Today.AddDays(1), new TimeOnly(8, 29), new TimeOnly(9, 29)));
+        Assert.Equal(400, error.Status);
+    }
+
+    [Fact]
+    public void End_At_21_00_Is_Allowed()
+    {
+        CreateRules().ValidateSlot(Today.AddDays(1), new TimeOnly(20, 0), new TimeOnly(21, 0));
+    }
+
+    [Fact]
+    public void End_At_21_01_Is_Rejected()
+    {
+        var rules = CreateRules();
+        var error = Assert.Throws<ApiError>(() =>
+            rules.ValidateSlot(Today.AddDays(1), new TimeOnly(20, 0), new TimeOnly(21, 1)));
+        Assert.Equal(400, error.Status);
+    }
+
+    [Fact]
+    public void Yesterday_Is_Rejected()
+    {
+        var rules = CreateRules();
+        var error = Assert.Throws<ApiError>(() =>
+            rules.ValidateSlot(Today.AddDays(-1), new TimeOnly(10, 0), new TimeOnly(11, 0)));
+        Assert.Equal(400, error.Status);
+    }
+    [Fact]
+    public void Slot_Starting_Exactly_Now_Is_Allowed()
+    {
+        CreateRules().ValidateSlot(Today, new TimeOnly(9, 0), new TimeOnly(10, 0));
+    }
 }

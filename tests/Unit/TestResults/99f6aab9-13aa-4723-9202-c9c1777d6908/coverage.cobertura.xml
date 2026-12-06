@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<coverage line-rate="0.1804" branch-rate="0.4316" version="1.9" timestamp="1796151023" lines-covered="70" lines-valid="388" branches-covered="60" branches-valid="139">
+<coverage line-rate="0.18420000000000003" branch-rate="0.3221" version="1.9" timestamp="1796567662" lines-covered="63" lines-valid="342" branches-covered="48" branches-valid="149">
   <sources>
     <source>C:/Users/lisal/Desktop/gubkin-room-booking/backend/</source>
   </sources>
   <packages>
-    <package name="BookingApi" line-rate="0.1804" branch-rate="0.4316" complexity="206">
+    <package name="BookingApi" line-rate="0.18420000000000003" branch-rate="0.3221" complexity="206">
       <classes>
         <class name="Program/&lt;&lt;Main&gt;$&gt;d__0" filename="Program.cs" line-rate="0" branch-rate="1" complexity="1">
           <methods>
@@ -25,7 +25,7 @@
                 <line number="21" hits="0" branch="False" />
                 <line number="22" hits="0" branch="False" />
                 <line number="23" hits="0" branch="False" />
-                <line number="24" hits="0" branch="False" />
+                <line number="25" hits="0" branch="False" />
                 <line number="26" hits="0" branch="False" />
                 <line number="27" hits="0" branch="False" />
                 <line number="28" hits="0" branch="False" />
@@ -34,7 +34,7 @@
                 <line number="31" hits="0" branch="False" />
                 <line number="32" hits="0" branch="False" />
                 <line number="33" hits="0" branch="False" />
-                <line number="34" hits="0" branch="False" />
+                <line number="35" hits="0" branch="False" />
                 <line number="36" hits="0" branch="False" />
                 <line number="37" hits="0" branch="False" />
                 <line number="38" hits="0" branch="False" />
@@ -68,7 +68,6 @@
                 <line number="66" hits="0" branch="False" />
                 <line number="67" hits="0" branch="False" />
                 <line number="68" hits="0" branch="False" />
-                <line number="69" hits="0" branch="False" />
               </lines>
             </method>
           </methods>
@@ -88,7 +87,7 @@
             <line number="21" hits="0" branch="False" />
             <line number="22" hits="0" branch="False" />
             <line number="23" hits="0" branch="False" />
-            <line number="24" hits="0" branch="False" />
+            <line number="25" hits="0" branch="False" />
             <line number="26" hits="0" branch="False" />
             <line number="27" hits="0" branch="False" />
             <line number="28" hits="0" branch="False" />
@@ -97,7 +96,7 @@
             <line number="31" hits="0" branch="False" />
             <line number="32" hits="0" branch="False" />
             <line number="33" hits="0" branch="False" />
-            <line number="34" hits="0" branch="False" />
+            <line number="35" hits="0" branch="False" />
             <line number="36" hits="0" branch="False" />
             <line number="37" hits="0" branch="False" />
             <line number="38" hits="0" branch="False" />
@@ -131,14 +130,13 @@
             <line number="66" hits="0" branch="False" />
             <line number="67" hits="0" branch="False" />
             <line number="68" hits="0" branch="False" />
-            <line number="69" hits="0" branch="False" />
           </lines>
         </class>
         <class name="Program/&lt;&gt;c/&lt;&lt;&lt;Main&gt;$&gt;b__0_5&gt;d" filename="Program.cs" line-rate="1" branch-rate="0" complexity="5">
           <methods />
           <lines />
         </class>
-        <class name="BookingApi.BookingDb" filename="BookingDb.cs" line-rate="0" branch-rate="1" complexity="5">
+        <class name="BookingApi.BookingDb" filename="BookingDb.cs" line-rate="0" branch-rate="0" complexity="10">
           <methods>
             <method name="get_Rooms" signature="()" line-rate="0" branch-rate="1" complexity="1">
               <lines>
@@ -167,6 +165,37 @@
                 <line number="20" hits="0" branch="False" />
               </lines>
             </method>
+            <method name="get_BookableRooms" signature="()" line-rate="0" branch-rate="1" complexity="1">
+              <lines>
+                <line number="22" hits="0" branch="False" />
+                <line number="23" hits="0" branch="False" />
+                <line number="24" hits="0" branch="False" />
+              </lines>
+            </method>
+            <method name="&lt;SeedAsync&gt;g__SaveRoom|10_0" signature="(System.String,System.String,System.Int32,BookingApi.RoomType,System.Int32,BookingApi.BookingDb/&lt;&gt;c__DisplayClass10_0&amp;)" line-rate="0" branch-rate="0" complexity="4">
+              <lines>
+                <line number="64" hits="0" branch="False" />
+                <line number="65" hits="0" branch="True" condition-coverage="0% (0/2)">
+                  <conditions>
+                    <condition number="21" type="jump" coverage="0%" />
+                  </conditions>
+                </line>
+                <line number="66" hits="0" branch="False" />
+                <line number="67" hits="0" branch="False" />
+                <line number="68" hits="0" branch="False" />
+                <line number="69" hits="0" branch="False" />
+                <line number="70" hits="0" branch="False" />
+                <line number="71" hits="0" branch="False" />
+                <line number="72" hits="0" branch="False" />
+                <line number="73" hits="0" branch="False" />
+                <line number="74" hits="0" branch="True" condition-coverage="0% (0/2)">
+                  <conditions>
+                    <condition number="99" type="jump" coverage="0%" />
+                  </conditions>
+                </line>
+                <line number="75" hits="0" branch="False" />
+              </lines>
+            </method>
             <method name=".ctor" signature="(Microsoft.EntityFrameworkCore.DbContextOptions`1&lt;BookingApi.BookingDb&gt;)" line-rate="0" branch-rate="1" complexity="1">
               <lines>
                 <line number="6" hits="0" branch="False" />
@@ -185,243 +214,276 @@
             <line number="18" hits="0" branch="False" />
             <line number="19" hits="0" branch="False" />
             <line number="20" hits="0" branch="False" />
+            <line number="22" hits="0" branch="False" />
+            <line number="23" hits="0" branch="False" />
+            <line number="24" hits="0" branch="False" />
+            <line number="64" hits="0" branch="False" />
+            <line number="65" hits="0" branch="True" condition-coverage="0% (0/2)">
+              <conditions>
+                <condition number="21" type="jump" coverage="0%" />
+              </conditions>
+            </line>
+            <line number="66" hits="0" branch="False" />
+            <line number="67" hits="0" branch="False" />
+            <line number="68" hits="0" branch="False" />
+            <line number="69" hits="0" branch="False" />
+            <line number="70" hits="0" branch="False" />
+            <line number="71" hits="0" branch="False" />
+            <line number="72" hits="0" branch="False" />
+            <line number="73" hits="0" branch="False" />
+            <line number="74" hits="0" branch="True" condition-coverage="0% (0/2)">
+              <conditions>
+                <condition number="99" type="jump" coverage="0%" />
+              </conditions>
+            </line>
+            <line number="75" hits="0" branch="False" />
             <line number="6" hits="0" branch="False" />
           </lines>
         </class>
-        <class name="BookingApi.BookingDb/&lt;&gt;c" filename="BookingDb.cs" line-rate="0" branch-rate="0" complexity="2">
+        <class name="BookingApi.BookingDb/&lt;&gt;c" filename="BookingDb.cs" line-rate="0" branch-rate="1" complexity="1">
           <methods>
-            <method name="&lt;SeedAsync&gt;b__8_0" signature="(System.Int32)" line-rate="0" branch-rate="0" complexity="2">
+            <method name="&lt;SeedAsync&gt;b__10_1" signature="(BookingApi.Room)" line-rate="0" branch-rate="1" complexity="1">
               <lines>
-                <line number="27" hits="0" branch="True" condition-coverage="0% (0/2)">
-                  <conditions>
-                    <condition number="27" type="jump" coverage="0%" />
-                  </conditions>
-                </line>
-                <line number="28" hits="0" branch="False" />
-                <line number="29" hits="0" branch="False" />
                 <line number="30" hits="0" branch="False" />
-                <line number="31" hits="0" branch="False" />
-                <line number="32" hits="0" branch="False" />
-                <line number="33" hits="0" branch="False" />
-                <line number="34" hits="0" branch="False" />
-                <line number="35" hits="0" branch="False" />
               </lines>
             </method>
           </methods>
           <lines>
-            <line number="27" hits="0" branch="True" condition-coverage="0% (0/2)">
-              <conditions>
-                <condition number="27" type="jump" coverage="0%" />
-              </conditions>
-            </line>
-            <line number="28" hits="0" branch="False" />
-            <line number="29" hits="0" branch="False" />
             <line number="30" hits="0" branch="False" />
-            <line number="31" hits="0" branch="False" />
-            <line number="32" hits="0" branch="False" />
-            <line number="33" hits="0" branch="False" />
-            <line number="34" hits="0" branch="False" />
-            <line number="35" hits="0" branch="False" />
           </lines>
         </class>
-        <class name="BookingApi.BookingDb/&lt;SeedAsync&gt;d__8" filename="BookingDb.cs" line-rate="0" branch-rate="0" complexity="10">
+        <class name="BookingApi.BookingDb/&lt;SeedAsync&gt;d__10" filename="BookingDb.cs" line-rate="0" branch-rate="0" complexity="28">
           <methods>
-            <method name="MoveNext" signature="()" line-rate="0" branch-rate="0" complexity="10">
+            <method name="MoveNext" signature="()" line-rate="0" branch-rate="0" complexity="28">
               <lines>
-                <line number="23" hits="0" branch="False" />
-                <line number="24" hits="0" branch="False" />
-                <line number="25" hits="0" branch="True" condition-coverage="0% (0/2)">
+                <line number="27" hits="0" branch="False" />
+                <line number="28" hits="0" branch="False" />
+                <line number="29" hits="0" branch="False" />
+                <line number="31" hits="0" branch="False" />
+                <line number="32" hits="0" branch="True" condition-coverage="0% (0/2)">
                   <conditions>
-                    <condition number="314" type="jump" coverage="0%" />
+                    <condition number="1068" type="jump" coverage="0%" />
                   </conditions>
                 </line>
-                <line number="36" hits="0" branch="False" />
-                <line number="37" hits="0" branch="False" />
-                <line number="38" hits="0" branch="False" />
-                <line number="39" hits="0" branch="False" />
+                <line number="33" hits="0" branch="True" condition-coverage="0% (0/2)">
+                  <conditions>
+                    <condition number="1025" type="jump" coverage="0%" />
+                  </conditions>
+                </line>
+                <line number="34" hits="0" branch="False" />
+                <line number="37" hits="0" branch="True" condition-coverage="0% (0/10)">
+                  <conditions>
+                    <condition number="630" type="jump" coverage="0%" />
+                    <condition number="639" type="jump" coverage="0%" />
+                    <condition number="648" type="jump" coverage="0%" />
+                    <condition number="657" type="jump" coverage="0%" />
+                    <condition number="666" type="jump" coverage="0%" />
+                  </conditions>
+                </line>
+                <line number="38" hits="0" branch="True" condition-coverage="0% (0/2)">
+                  <conditions>
+                    <condition number="688" type="jump" coverage="0%" />
+                  </conditions>
+                </line>
+                <line number="39" hits="0" branch="True" condition-coverage="0% (0/2)">
+                  <conditions>
+                    <condition number="985" type="jump" coverage="0%" />
+                  </conditions>
+                </line>
                 <line number="40" hits="0" branch="False" />
-                <line number="41" hits="0" branch="False" />
+                <line number="41" hits="0" branch="True" condition-coverage="0% (0/2)">
+                  <conditions>
+                    <condition number="727" type="jump" coverage="0%" />
+                  </conditions>
+                </line>
                 <line number="42" hits="0" branch="False" />
                 <line number="43" hits="0" branch="False" />
                 <line number="44" hits="0" branch="False" />
-                <line number="45" hits="0" branch="True" condition-coverage="0% (0/2)">
+                <line number="45" hits="0" branch="True" condition-coverage="0% (0/4)">
                   <conditions>
-                    <condition number="707" type="jump" coverage="0%" />
+                    <condition number="857" type="jump" coverage="0%" />
+                    <condition number="866" type="jump" coverage="0%" />
                   </conditions>
                 </line>
                 <line number="46" hits="0" branch="False" />
+                <line number="47" hits="0" branch="False" />
                 <line number="48" hits="0" branch="False" />
-                <line number="49" hits="0" branch="False" />
                 <line number="50" hits="0" branch="False" />
-                <line number="51" hits="0" branch="False" />
+                <line number="51" hits="0" branch="True" condition-coverage="0% (0/2)">
+                  <conditions>
+                    <condition number="1219" type="jump" coverage="0%" />
+                  </conditions>
+                </line>
                 <line number="52" hits="0" branch="False" />
-                <line number="53" hits="0" branch="False" />
                 <line number="54" hits="0" branch="True" condition-coverage="0% (0/2)">
                   <conditions>
-                    <condition number="1376" type="jump" coverage="0%" />
+                    <condition number="1442" type="jump" coverage="0%" />
                   </conditions>
                 </line>
                 <line number="55" hits="0" branch="False" />
-                <line number="56" hits="0" branch="True" condition-coverage="0% (0/2)">
-                  <conditions>
-                    <condition number="1135" type="jump" coverage="0%" />
-                  </conditions>
-                </line>
-                <line number="57" hits="0" branch="True" condition-coverage="0% (0/2)">
-                  <conditions>
-                    <condition number="1295" type="jump" coverage="0%" />
-                  </conditions>
-                </line>
+                <line number="56" hits="0" branch="False" />
+                <line number="57" hits="0" branch="False" />
                 <line number="58" hits="0" branch="False" />
                 <line number="59" hits="0" branch="False" />
                 <line number="60" hits="0" branch="False" />
                 <line number="61" hits="0" branch="False" />
-                <line number="62" hits="0" branch="False" />
-                <line number="63" hits="0" branch="False" />
-                <line number="64" hits="0" branch="False" />
-                <line number="65" hits="0" branch="False" />
-                <line number="66" hits="0" branch="False" />
-                <line number="67" hits="0" branch="False" />
-                <line number="68" hits="0" branch="False" />
+                <line number="76" hits="0" branch="False" />
               </lines>
             </method>
           </methods>
           <lines>
-            <line number="23" hits="0" branch="False" />
-            <line number="24" hits="0" branch="False" />
-            <line number="25" hits="0" branch="True" condition-coverage="0% (0/2)">
+            <line number="27" hits="0" branch="False" />
+            <line number="28" hits="0" branch="False" />
+            <line number="29" hits="0" branch="False" />
+            <line number="31" hits="0" branch="False" />
+            <line number="32" hits="0" branch="True" condition-coverage="0% (0/2)">
               <conditions>
-                <condition number="314" type="jump" coverage="0%" />
+                <condition number="1068" type="jump" coverage="0%" />
               </conditions>
             </line>
-            <line number="36" hits="0" branch="False" />
-            <line number="37" hits="0" branch="False" />
-            <line number="38" hits="0" branch="False" />
-            <line number="39" hits="0" branch="False" />
+            <line number="33" hits="0" branch="True" condition-coverage="0% (0/2)">
+              <conditions>
+                <condition number="1025" type="jump" coverage="0%" />
+              </conditions>
+            </line>
+            <line number="34" hits="0" branch="False" />
+            <line number="37" hits="0" branch="True" condition-coverage="0% (0/10)">
+              <conditions>
+                <condition number="630" type="jump" coverage="0%" />
+                <condition number="639" type="jump" coverage="0%" />
+                <condition number="648" type="jump" coverage="0%" />
+                <condition number="657" type="jump" coverage="0%" />
+                <condition number="666" type="jump" coverage="0%" />
+              </conditions>
+            </line>
+            <line number="38" hits="0" branch="True" condition-coverage="0% (0/2)">
+              <conditions>
+                <condition number="688" type="jump" coverage="0%" />
+              </conditions>
+            </line>
+            <line number="39" hits="0" branch="True" condition-coverage="0% (0/2)">
+              <conditions>
+                <condition number="985" type="jump" coverage="0%" />
+              </conditions>
+            </line>
             <line number="40" hits="0" branch="False" />
-            <line number="41" hits="0" branch="False" />
+            <line number="41" hits="0" branch="True" condition-coverage="0% (0/2)">
+              <conditions>
+                <condition number="727" type="jump" coverage="0%" />
+              </conditions>
+            </line>
             <line number="42" hits="0" branch="False" />
             <line number="43" hits="0" branch="False" />
             <line number="44" hits="0" branch="False" />
-            <line number="45" hits="0" branch="True" condition-coverage="0% (0/2)">
+            <line number="45" hits="0" branch="True" condition-coverage="0% (0/4)">
               <conditions>
-                <condition number="707" type="jump" coverage="0%" />
+                <condition number="857" type="jump" coverage="0%" />
+                <condition number="866" type="jump" coverage="0%" />
               </conditions>
             </line>
             <line number="46" hits="0" branch="False" />
+            <line number="47" hits="0" branch="False" />
             <line number="48" hits="0" branch="False" />
-            <line number="49" hits="0" branch="False" />
             <line number="50" hits="0" branch="False" />
-            <line number="51" hits="0" branch="False" />
+            <line number="51" hits="0" branch="True" condition-coverage="0% (0/2)">
+              <conditions>
+                <condition number="1219" type="jump" coverage="0%" />
+              </conditions>
+            </line>
             <line number="52" hits="0" branch="False" />
-            <line number="53" hits="0" branch="False" />
             <line number="54" hits="0" branch="True" condition-coverage="0% (0/2)">
               <conditions>
-                <condition number="1376" type="jump" coverage="0%" />
+                <condition number="1442" type="jump" coverage="0%" />
               </conditions>
             </line>
             <line number="55" hits="0" branch="False" />
-            <line number="56" hits="0" branch="True" condition-coverage="0% (0/2)">
-              <conditions>
-                <condition number="1135" type="jump" coverage="0%" />
-              </conditions>
-            </line>
-            <line number="57" hits="0" branch="True" condition-coverage="0% (0/2)">
-              <conditions>
-                <condition number="1295" type="jump" coverage="0%" />
-              </conditions>
-            </line>
+            <line number="56" hits="0" branch="False" />
+            <line number="57" hits="0" branch="False" />
             <line number="58" hits="0" branch="False" />
             <line number="59" hits="0" branch="False" />
             <line number="60" hits="0" branch="False" />
             <line number="61" hits="0" branch="False" />
-            <line number="62" hits="0" branch="False" />
-            <line number="63" hits="0" branch="False" />
-            <line number="64" hits="0" branch="False" />
-            <line number="65" hits="0" branch="False" />
-            <line number="66" hits="0" branch="False" />
-            <line number="67" hits="0" branch="False" />
-            <line number="68" hits="0" branch="False" />
+            <line number="76" hits="0" branch="False" />
           </lines>
         </class>
         <class name="BookingApi.CampusTime" filename="BookingDb.cs" line-rate="0.6666" branch-rate="1" complexity="3">
           <methods>
             <method name="Local" signature="(System.DateTimeOffset)" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="74" hits="30" branch="False" />
+                <line number="82" hits="26" branch="False" />
               </lines>
             </method>
             <method name="Date" signature="(System.DateTimeOffset)" line-rate="0" branch-rate="1" complexity="1">
               <lines>
-                <line number="75" hits="0" branch="False" />
+                <line number="83" hits="0" branch="False" />
               </lines>
             </method>
             <method name=".cctor" signature="()" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="73" hits="1" branch="False" />
+                <line number="81" hits="1" branch="False" />
               </lines>
             </method>
           </methods>
           <lines>
-            <line number="74" hits="30" branch="False" />
-            <line number="75" hits="0" branch="False" />
-            <line number="73" hits="1" branch="False" />
+            <line number="82" hits="26" branch="False" />
+            <line number="83" hits="0" branch="False" />
+            <line number="81" hits="1" branch="False" />
           </lines>
         </class>
-        <class name="BookingApi.BookingRules" filename="BookingService.cs" line-rate="1" branch-rate="1" complexity="62">
+        <class name="BookingApi.BookingRules" filename="BookingService.cs" line-rate="1" branch-rate="1" complexity="50">
           <methods>
             <method name="get_Now" signature="()" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="7" hits="30" branch="False" />
+                <line number="7" hits="26" branch="False" />
               </lines>
             </method>
             <method name="ValidateSlot" signature="(System.DateOnly,System.TimeOnly,System.TimeOnly)" line-rate="1" branch-rate="1" complexity="20">
               <lines>
-                <line number="10" hits="29" branch="False" />
-                <line number="11" hits="29" branch="True" condition-coverage="100% (2/2)">
+                <line number="10" hits="39" branch="False" />
+                <line number="11" hits="39" branch="True" condition-coverage="100% (2/2)">
                   <conditions>
                     <condition number="10" type="jump" coverage="100%" />
                   </conditions>
                 </line>
                 <line number="12" hits="2" branch="False" />
-                <line number="13" hits="27" branch="False" />
-                <line number="14" hits="27" branch="True" condition-coverage="100% (4/4)">
+                <line number="13" hits="37" branch="False" />
+                <line number="14" hits="37" branch="True" condition-coverage="100% (4/4)">
                   <conditions>
                     <condition number="52" type="jump" coverage="100%" />
                     <condition number="77" type="jump" coverage="100%" />
                   </conditions>
                 </line>
-                <line number="15" hits="2" branch="False" />
-                <line number="16" hits="25" branch="True" condition-coverage="100% (4/4)">
+                <line number="15" hits="4" branch="False" />
+                <line number="16" hits="33" branch="True" condition-coverage="100% (4/4)">
                   <conditions>
                     <condition number="120" type="jump" coverage="100%" />
                     <condition number="158" type="jump" coverage="100%" />
                   </conditions>
                 </line>
-                <line number="17" hits="25" branch="False" />
-                <line number="18" hits="1" branch="False" />
-                <line number="19" hits="24" branch="True" condition-coverage="100% (6/6)">
+                <line number="17" hits="33" branch="False" />
+                <line number="18" hits="4" branch="False" />
+                <line number="19" hits="29" branch="True" condition-coverage="100% (6/6)">
                   <conditions>
-                    <condition number="189" type="jump" coverage="100%" />
-                    <condition number="205" type="jump" coverage="100%" />
-                    <condition number="224" type="jump" coverage="100%" />
+                    <condition number="190" type="jump" coverage="100%" />
+                    <condition number="206" type="jump" coverage="100%" />
+                    <condition number="225" type="jump" coverage="100%" />
                   </conditions>
                 </line>
                 <line number="20" hits="3" branch="False" />
-                <line number="21" hits="21" branch="False" />
-                <line number="22" hits="21" branch="True" condition-coverage="100% (4/4)">
+                <line number="21" hits="26" branch="False" />
+                <line number="22" hits="26" branch="True" condition-coverage="100% (4/4)">
                   <conditions>
-                    <condition number="263" type="jump" coverage="100%" />
-                    <condition number="295" type="jump" coverage="100%" />
+                    <condition number="264" type="jump" coverage="100%" />
+                    <condition number="296" type="jump" coverage="100%" />
                   </conditions>
                 </line>
-                <line number="23" hits="2" branch="False" />
-                <line number="24" hits="19" branch="False" />
+                <line number="23" hits="3" branch="False" />
+                <line number="24" hits="23" branch="False" />
               </lines>
             </method>
             <method name="IsActive" signature="(BookingApi.Booking)" line-rate="1" branch-rate="1" complexity="2">
               <lines>
-                <line number="27" hits="26" branch="True" condition-coverage="100% (2/2)">
+                <line number="27" hits="17" branch="True" condition-coverage="100% (2/2)">
                   <conditions>
                     <condition number="9" type="jump" coverage="100%" />
                   </conditions>
@@ -430,7 +492,7 @@
             </method>
             <method name="Overlaps" signature="(BookingApi.Booking,System.TimeOnly,System.TimeOnly)" line-rate="1" branch-rate="1" complexity="4">
               <lines>
-                <line number="30" hits="7" branch="True" condition-coverage="100% (4/4)">
+                <line number="30" hits="13" branch="True" condition-coverage="100% (4/4)">
                   <conditions>
                     <condition number="6" type="jump" coverage="100%" />
                     <condition number="20" type="jump" coverage="100%" />
@@ -438,424 +500,426 @@
                 </line>
               </lines>
             </method>
-            <method name="ValidateCreation" signature="(BookingApi.BookingRequest,BookingApi.Room,BookingApi.Role,System.Collections.Generic.IEnumerable`1&lt;BookingApi.Booking&gt;,System.Collections.Generic.IEnumerable`1&lt;BookingApi.Booking&gt;)" line-rate="1" branch-rate="1" complexity="20">
+            <method name="ValidateCreation" signature="(BookingApi.BookingRequest,BookingApi.Room,BookingApi.Role,System.Collections.Generic.IEnumerable`1&lt;BookingApi.Booking&gt;)" line-rate="1" branch-rate="1" complexity="10">
               <lines>
-                <line number="34" hits="16" branch="False" />
-                <line number="35" hits="16" branch="False" />
-                <line number="36" hits="16" branch="True" condition-coverage="100% (4/4)">
+                <line number="34" hits="17" branch="False" />
+                <line number="35" hits="17" branch="False" />
+                <line number="36" hits="17" branch="True" condition-coverage="100% (2/2)">
                   <conditions>
-                    <condition number="56" type="jump" coverage="100%" />
-                    <condition number="72" type="jump" coverage="100%" />
+                    <condition number="63" type="jump" coverage="100%" />
                   </conditions>
                 </line>
-                <line number="37" hits="1" branch="False" />
+                <line number="37" hits="2" branch="False" />
                 <line number="38" hits="15" branch="True" condition-coverage="100% (6/6)">
                   <conditions>
-                    <condition number="106" type="jump" coverage="100%" />
-                    <condition number="120" type="jump" coverage="100%" />
-                    <condition number="146" type="jump" coverage="100%" />
+                    <condition number="97" type="jump" coverage="100%" />
+                    <condition number="133" type="jump" coverage="100%" />
+                    <condition number="179" type="jump" coverage="100%" />
                   </conditions>
                 </line>
                 <line number="39" hits="3" branch="False" />
-                <line number="40" hits="19" branch="True" condition-coverage="100% (2/2)">
+                <line number="40" hits="21" branch="True" condition-coverage="100% (2/2)">
                   <conditions>
-                    <condition number="187" type="jump" coverage="100%" />
+                    <condition number="220" type="jump" coverage="100%" />
                   </conditions>
                 </line>
-                <line number="41" hits="3" branch="False" />
-                <line number="42" hits="9" branch="False" />
-                <line number="43" hits="9" branch="True" condition-coverage="100% (4/4)">
-                  <conditions>
-                    <condition number="218" type="jump" coverage="100%" />
-                    <condition number="252" type="jump" coverage="100%" />
-                  </conditions>
-                </line>
-                <line number="44" hits="20" branch="True" condition-coverage="100% (2/2)">
-                  <conditions>
-                    <condition number="6" type="jump" coverage="100%" />
-                  </conditions>
-                </line>
-                <line number="45" hits="1" branch="False" />
-                <line number="46" hits="8" branch="True" condition-coverage="100% (2/2)">
-                  <conditions>
-                    <condition number="271" type="jump" coverage="100%" />
-                  </conditions>
-                </line>
-                <line number="47" hits="8" branch="False" />
+                <line number="41" hits="5" branch="False" />
+                <line number="42" hits="7" branch="False" />
+                <line number="43" hits="7" branch="False" />
               </lines>
             </method>
-            <method name="ChangeStatus" signature="(BookingApi.Booking,BookingApi.BookingStatus,System.Int32,BookingApi.Role)" line-rate="1" branch-rate="1" complexity="14">
+            <method name="EnsureTeacherAvailable" signature="(System.Collections.Generic.IEnumerable`1&lt;BookingApi.Booking&gt;,System.Int32,System.DateOnly,System.TimeOnly,System.TimeOnly)" line-rate="1" branch-rate="1" complexity="4">
               <lines>
-                <line number="50" hits="11" branch="False" />
-                <line number="51" hits="11" branch="True" condition-coverage="100% (2/2)">
+                <line number="47" hits="6" branch="False" />
+                <line number="48" hits="12" branch="True" condition-coverage="100% (4/4)">
                   <conditions>
-                    <condition number="7" type="jump" coverage="100%" />
-                  </conditions>
-                </line>
-                <line number="52" hits="4" branch="False" />
-                <line number="53" hits="4" branch="True" condition-coverage="100% (4/4)">
-                  <conditions>
-                    <condition number="12" type="jump" coverage="100%" />
+                    <condition number="56" type="jump" coverage="100%" />
                     <condition number="31" type="jump" coverage="100%" />
                   </conditions>
                 </line>
-                <line number="54" hits="1" branch="False" />
-                <line number="55" hits="3" branch="False" />
-                <line number="56" hits="7" branch="True" condition-coverage="100% (2/2)">
+                <line number="49" hits="12" branch="False" />
+                <line number="50" hits="2" branch="False" />
+                <line number="51" hits="4" branch="False" />
+              </lines>
+            </method>
+            <method name="ChangeStatus" signature="(BookingApi.Booking,BookingApi.BookingStatus,System.Int32,BookingApi.Role)" line-rate="1" branch-rate="1" complexity="8">
+              <lines>
+                <line number="54" hits="9" branch="False" />
+                <line number="55" hits="9" branch="True" condition-coverage="100% (4/4)">
                   <conditions>
-                    <condition number="61" type="jump" coverage="100%" />
+                    <condition number="3" type="jump" coverage="100%" />
+                    <condition number="22" type="jump" coverage="100%" />
                   </conditions>
                 </line>
-                <line number="57" hits="2" branch="False" />
-                <line number="58" hits="2" branch="False" />
-                <line number="61" hits="8" branch="True" condition-coverage="100% (2/2)">
+                <line number="56" hits="3" branch="False" />
+                <line number="57" hits="6" branch="True" condition-coverage="100% (4/4)">
                   <conditions>
-                    <condition number="91" type="jump" coverage="100%" />
+                    <condition number="42" type="jump" coverage="100%" />
+                    <condition number="58" type="jump" coverage="100%" />
                   </conditions>
                 </line>
-                <line number="62" hits="3" branch="False" />
-                <line number="63" hits="5" branch="True" condition-coverage="100% (4/4)">
-                  <conditions>
-                    <condition number="111" type="jump" coverage="100%" />
-                    <condition number="129" type="jump" coverage="100%" />
-                  </conditions>
-                </line>
-                <line number="64" hits="1" branch="False" />
-                <line number="65" hits="4" branch="False" />
-                <line number="66" hits="4" branch="False" />
+                <line number="58" hits="4" branch="False" />
+                <line number="59" hits="2" branch="False" />
+                <line number="60" hits="2" branch="False" />
               </lines>
             </method>
             <method name=".ctor" signature="(System.TimeProvider)" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="5" hits="28" branch="False" />
+                <line number="5" hits="38" branch="False" />
               </lines>
             </method>
           </methods>
           <lines>
-            <line number="7" hits="30" branch="False" />
-            <line number="10" hits="29" branch="False" />
-            <line number="11" hits="29" branch="True" condition-coverage="100% (2/2)">
+            <line number="7" hits="26" branch="False" />
+            <line number="10" hits="39" branch="False" />
+            <line number="11" hits="39" branch="True" condition-coverage="100% (2/2)">
               <conditions>
                 <condition number="10" type="jump" coverage="100%" />
               </conditions>
             </line>
             <line number="12" hits="2" branch="False" />
-            <line number="13" hits="27" branch="False" />
-            <line number="14" hits="27" branch="True" condition-coverage="100% (4/4)">
+            <line number="13" hits="37" branch="False" />
+            <line number="14" hits="37" branch="True" condition-coverage="100% (4/4)">
               <conditions>
                 <condition number="52" type="jump" coverage="100%" />
                 <condition number="77" type="jump" coverage="100%" />
               </conditions>
             </line>
-            <line number="15" hits="2" branch="False" />
-            <line number="16" hits="25" branch="True" condition-coverage="100% (4/4)">
+            <line number="15" hits="4" branch="False" />
+            <line number="16" hits="33" branch="True" condition-coverage="100% (4/4)">
               <conditions>
                 <condition number="120" type="jump" coverage="100%" />
                 <condition number="158" type="jump" coverage="100%" />
               </conditions>
             </line>
-            <line number="17" hits="25" branch="False" />
-            <line number="18" hits="1" branch="False" />
-            <line number="19" hits="24" branch="True" condition-coverage="100% (6/6)">
+            <line number="17" hits="33" branch="False" />
+            <line number="18" hits="4" branch="False" />
+            <line number="19" hits="29" branch="True" condition-coverage="100% (6/6)">
               <conditions>
-                <condition number="189" type="jump" coverage="100%" />
-                <condition number="205" type="jump" coverage="100%" />
-                <condition number="224" type="jump" coverage="100%" />
+                <condition number="190" type="jump" coverage="100%" />
+                <condition number="206" type="jump" coverage="100%" />
+                <condition number="225" type="jump" coverage="100%" />
               </conditions>
             </line>
             <line number="20" hits="3" branch="False" />
-            <line number="21" hits="21" branch="False" />
-            <line number="22" hits="21" branch="True" condition-coverage="100% (4/4)">
+            <line number="21" hits="26" branch="False" />
+            <line number="22" hits="26" branch="True" condition-coverage="100% (4/4)">
               <conditions>
-                <condition number="263" type="jump" coverage="100%" />
-                <condition number="295" type="jump" coverage="100%" />
+                <condition number="264" type="jump" coverage="100%" />
+                <condition number="296" type="jump" coverage="100%" />
               </conditions>
             </line>
-            <line number="23" hits="2" branch="False" />
-            <line number="24" hits="19" branch="False" />
-            <line number="27" hits="26" branch="True" condition-coverage="100% (2/2)">
+            <line number="23" hits="3" branch="False" />
+            <line number="24" hits="23" branch="False" />
+            <line number="27" hits="17" branch="True" condition-coverage="100% (2/2)">
               <conditions>
                 <condition number="9" type="jump" coverage="100%" />
               </conditions>
             </line>
-            <line number="30" hits="7" branch="True" condition-coverage="100% (4/4)">
+            <line number="30" hits="13" branch="True" condition-coverage="100% (4/4)">
               <conditions>
                 <condition number="6" type="jump" coverage="100%" />
                 <condition number="20" type="jump" coverage="100%" />
               </conditions>
             </line>
-            <line number="34" hits="16" branch="False" />
-            <line number="35" hits="16" branch="False" />
-            <line number="36" hits="16" branch="True" condition-coverage="100% (4/4)">
+            <line number="34" hits="17" branch="False" />
+            <line number="35" hits="17" branch="False" />
+            <line number="36" hits="17" branch="True" condition-coverage="100% (2/2)">
               <conditions>
-                <condition number="56" type="jump" coverage="100%" />
-                <condition number="72" type="jump" coverage="100%" />
+                <condition number="63" type="jump" coverage="100%" />
               </conditions>
             </line>
-            <line number="37" hits="1" branch="False" />
+            <line number="37" hits="2" branch="False" />
             <line number="38" hits="15" branch="True" condition-coverage="100% (6/6)">
               <conditions>
-                <condition number="106" type="jump" coverage="100%" />
-                <condition number="120" type="jump" coverage="100%" />
-                <condition number="146" type="jump" coverage="100%" />
+                <condition number="97" type="jump" coverage="100%" />
+                <condition number="133" type="jump" coverage="100%" />
+                <condition number="179" type="jump" coverage="100%" />
               </conditions>
             </line>
             <line number="39" hits="3" branch="False" />
-            <line number="40" hits="19" branch="True" condition-coverage="100% (2/2)">
+            <line number="40" hits="21" branch="True" condition-coverage="100% (2/2)">
               <conditions>
-                <condition number="187" type="jump" coverage="100%" />
+                <condition number="220" type="jump" coverage="100%" />
               </conditions>
             </line>
-            <line number="41" hits="3" branch="False" />
-            <line number="42" hits="9" branch="False" />
-            <line number="43" hits="9" branch="True" condition-coverage="100% (4/4)">
+            <line number="41" hits="5" branch="False" />
+            <line number="42" hits="7" branch="False" />
+            <line number="43" hits="7" branch="False" />
+            <line number="47" hits="6" branch="False" />
+            <line number="48" hits="12" branch="True" condition-coverage="100% (4/4)">
               <conditions>
-                <condition number="218" type="jump" coverage="100%" />
-                <condition number="252" type="jump" coverage="100%" />
-              </conditions>
-            </line>
-            <line number="44" hits="20" branch="True" condition-coverage="100% (2/2)">
-              <conditions>
-                <condition number="6" type="jump" coverage="100%" />
-              </conditions>
-            </line>
-            <line number="45" hits="1" branch="False" />
-            <line number="46" hits="8" branch="True" condition-coverage="100% (2/2)">
-              <conditions>
-                <condition number="271" type="jump" coverage="100%" />
-              </conditions>
-            </line>
-            <line number="47" hits="8" branch="False" />
-            <line number="50" hits="11" branch="False" />
-            <line number="51" hits="11" branch="True" condition-coverage="100% (2/2)">
-              <conditions>
-                <condition number="7" type="jump" coverage="100%" />
-              </conditions>
-            </line>
-            <line number="52" hits="4" branch="False" />
-            <line number="53" hits="4" branch="True" condition-coverage="100% (4/4)">
-              <conditions>
-                <condition number="12" type="jump" coverage="100%" />
+                <condition number="56" type="jump" coverage="100%" />
                 <condition number="31" type="jump" coverage="100%" />
               </conditions>
             </line>
-            <line number="54" hits="1" branch="False" />
-            <line number="55" hits="3" branch="False" />
-            <line number="56" hits="7" branch="True" condition-coverage="100% (2/2)">
+            <line number="49" hits="12" branch="False" />
+            <line number="50" hits="2" branch="False" />
+            <line number="51" hits="4" branch="False" />
+            <line number="54" hits="9" branch="False" />
+            <line number="55" hits="9" branch="True" condition-coverage="100% (4/4)">
               <conditions>
-                <condition number="61" type="jump" coverage="100%" />
+                <condition number="3" type="jump" coverage="100%" />
+                <condition number="22" type="jump" coverage="100%" />
               </conditions>
             </line>
-            <line number="57" hits="2" branch="False" />
-            <line number="58" hits="2" branch="False" />
-            <line number="61" hits="8" branch="True" condition-coverage="100% (2/2)">
+            <line number="56" hits="3" branch="False" />
+            <line number="57" hits="6" branch="True" condition-coverage="100% (4/4)">
               <conditions>
-                <condition number="91" type="jump" coverage="100%" />
+                <condition number="42" type="jump" coverage="100%" />
+                <condition number="58" type="jump" coverage="100%" />
               </conditions>
             </line>
-            <line number="62" hits="3" branch="False" />
-            <line number="63" hits="5" branch="True" condition-coverage="100% (4/4)">
-              <conditions>
-                <condition number="111" type="jump" coverage="100%" />
-                <condition number="129" type="jump" coverage="100%" />
-              </conditions>
-            </line>
-            <line number="64" hits="1" branch="False" />
-            <line number="65" hits="4" branch="False" />
-            <line number="66" hits="4" branch="False" />
-            <line number="5" hits="28" branch="False" />
+            <line number="58" hits="4" branch="False" />
+            <line number="59" hits="2" branch="False" />
+            <line number="60" hits="2" branch="False" />
+            <line number="5" hits="38" branch="False" />
           </lines>
         </class>
         <class name="BookingApi.BookingService" filename="BookingService.cs" line-rate="0" branch-rate="1" complexity="1">
           <methods>
             <method name=".ctor" signature="(BookingApi.BookingDb,BookingApi.BookingRules,System.TimeProvider)" line-rate="0" branch-rate="1" complexity="1">
               <lines>
-                <line number="69" hits="0" branch="False" />
+                <line number="63" hits="0" branch="False" />
               </lines>
             </method>
           </methods>
           <lines>
-            <line number="69" hits="0" branch="False" />
+            <line number="63" hits="0" branch="False" />
           </lines>
         </class>
-        <class name="BookingApi.BookingService/&lt;&gt;c" filename="BookingService.cs" line-rate="0" branch-rate="1" complexity="3">
+        <class name="BookingApi.BookingService/&lt;&gt;c" filename="BookingService.cs" line-rate="0" branch-rate="1" complexity="1">
           <methods>
             <method name="&lt;AvailableAsync&gt;b__6_1" signature="(BookingApi.Booking)" line-rate="0" branch-rate="1" complexity="1">
               <lines>
-                <line number="108" hits="0" branch="False" />
-              </lines>
-            </method>
-            <method name="&lt;UsageAsync&gt;b__7_0" signature="(BookingApi.Booking)" line-rate="0" branch-rate="1" complexity="1">
-              <lines>
-                <line number="117" hits="0" branch="False" />
-              </lines>
-            </method>
-            <method name="&lt;UsageAsync&gt;b__7_1" signature="(System.Linq.IGrouping`2&lt;System.Int32,BookingApi.Booking&gt;)" line-rate="0" branch-rate="1" complexity="1">
-              <lines>
-                <line number="118" hits="0" branch="False" />
+                <line number="107" hits="0" branch="False" />
               </lines>
             </method>
           </methods>
           <lines>
-            <line number="108" hits="0" branch="False" />
-            <line number="117" hits="0" branch="False" />
-            <line number="118" hits="0" branch="False" />
+            <line number="107" hits="0" branch="False" />
           </lines>
         </class>
-        <class name="BookingApi.BookingService/&lt;&gt;c__DisplayClass7_0" filename="BookingService.cs" line-rate="0" branch-rate="1" complexity="1">
+        <class name="BookingApi.BookingService/&lt;&gt;c__DisplayClass4_1" filename="BookingService.cs" line-rate="0" branch-rate="1" complexity="1">
           <methods>
-            <method name="&lt;UsageAsync&gt;b__3" signature="(BookingApi.Room)" line-rate="0" branch-rate="1" complexity="1">
+            <method name="&lt;SaveAsync&gt;b__0" signature="(BookingApi.Booking)" line-rate="0" branch-rate="1" complexity="1">
               <lines>
-                <line number="120" hits="0" branch="False" />
-                <line number="121" hits="0" branch="False" />
+                <line number="75" hits="0" branch="False" />
               </lines>
             </method>
           </methods>
           <lines>
-            <line number="120" hits="0" branch="False" />
-            <line number="121" hits="0" branch="False" />
+            <line number="75" hits="0" branch="False" />
           </lines>
         </class>
-        <class name="BookingApi.BookingService/&lt;AvailableAsync&gt;d__6" filename="BookingService.cs" line-rate="0" branch-rate="1" complexity="1">
+        <class name="BookingApi.BookingService/&lt;AvailableAsync&gt;d__6" filename="BookingService.cs" line-rate="0" branch-rate="0" complexity="4">
           <methods>
-            <method name="MoveNext" signature="()" line-rate="0" branch-rate="1" complexity="1">
+            <method name="MoveNext" signature="()" line-rate="0" branch-rate="0" complexity="4">
               <lines>
+                <line number="102" hits="0" branch="False" />
+                <line number="103" hits="0" branch="False" />
+                <line number="104" hits="0" branch="True" condition-coverage="0% (0/4)">
+                  <conditions>
+                    <condition number="188" type="jump" coverage="0%" />
+                    <condition number="218" type="jump" coverage="0%" />
+                  </conditions>
+                </line>
                 <line number="105" hits="0" branch="False" />
                 <line number="106" hits="0" branch="False" />
-                <line number="107" hits="0" branch="False" />
+                <line number="108" hits="0" branch="False" />
                 <line number="109" hits="0" branch="False" />
-                <line number="110" hits="0" branch="False" />
               </lines>
             </method>
           </methods>
           <lines>
+            <line number="102" hits="0" branch="False" />
+            <line number="103" hits="0" branch="False" />
+            <line number="104" hits="0" branch="True" condition-coverage="0% (0/4)">
+              <conditions>
+                <condition number="188" type="jump" coverage="0%" />
+                <condition number="218" type="jump" coverage="0%" />
+              </conditions>
+            </line>
             <line number="105" hits="0" branch="False" />
             <line number="106" hits="0" branch="False" />
-            <line number="107" hits="0" branch="False" />
+            <line number="108" hits="0" branch="False" />
             <line number="109" hits="0" branch="False" />
-            <line number="110" hits="0" branch="False" />
           </lines>
         </class>
         <class name="BookingApi.BookingService/&lt;ChangeStatusAsync&gt;d__5" filename="BookingService.cs" line-rate="0" branch-rate="0" complexity="2">
           <methods>
             <method name="MoveNext" signature="()" line-rate="0" branch-rate="0" complexity="2">
               <lines>
-                <line number="95" hits="0" branch="False" />
-                <line number="96" hits="0" branch="False" />
-                <line number="97" hits="0" branch="True" condition-coverage="0% (0/2)">
+                <line number="92" hits="0" branch="False" />
+                <line number="93" hits="0" branch="False" />
+                <line number="94" hits="0" branch="True" condition-coverage="0% (0/2)">
                   <conditions>
                     <condition number="394" type="jump" coverage="0%" />
                   </conditions>
                 </line>
+                <line number="95" hits="0" branch="False" />
+                <line number="96" hits="0" branch="False" />
+                <line number="97" hits="0" branch="False" />
                 <line number="98" hits="0" branch="False" />
                 <line number="99" hits="0" branch="False" />
-                <line number="100" hits="0" branch="False" />
-                <line number="101" hits="0" branch="False" />
-                <line number="102" hits="0" branch="False" />
               </lines>
             </method>
           </methods>
           <lines>
-            <line number="95" hits="0" branch="False" />
-            <line number="96" hits="0" branch="False" />
-            <line number="97" hits="0" branch="True" condition-coverage="0% (0/2)">
+            <line number="92" hits="0" branch="False" />
+            <line number="93" hits="0" branch="False" />
+            <line number="94" hits="0" branch="True" condition-coverage="0% (0/2)">
               <conditions>
                 <condition number="394" type="jump" coverage="0%" />
               </conditions>
             </line>
+            <line number="95" hits="0" branch="False" />
+            <line number="96" hits="0" branch="False" />
+            <line number="97" hits="0" branch="False" />
             <line number="98" hits="0" branch="False" />
             <line number="99" hits="0" branch="False" />
-            <line number="100" hits="0" branch="False" />
-            <line number="101" hits="0" branch="False" />
-            <line number="102" hits="0" branch="False" />
           </lines>
         </class>
-        <class name="BookingApi.BookingService/&lt;CreateAsync&gt;d__4" filename="BookingService.cs" line-rate="0" branch-rate="0" complexity="2">
+        <class name="BookingApi.BookingService/&lt;GetEditableAsync&gt;d__7" filename="BookingService.cs" line-rate="0" branch-rate="0" complexity="6">
           <methods>
-            <method name="MoveNext" signature="()" line-rate="0" branch-rate="0" complexity="2">
+            <method name="MoveNext" signature="()" line-rate="0" branch-rate="0" complexity="6">
               <lines>
-                <line number="72" hits="0" branch="False" />
-                <line number="74" hits="0" branch="False" />
-                <line number="75" hits="0" branch="True" condition-coverage="0% (0/2)">
+                <line number="112" hits="0" branch="False" />
+                <line number="113" hits="0" branch="True" condition-coverage="0% (0/2)">
                   <conditions>
-                    <condition number="519" type="jump" coverage="0%" />
+                    <condition number="163" type="jump" coverage="0%" />
                   </conditions>
                 </line>
+                <line number="114" hits="0" branch="True" condition-coverage="0% (0/2)">
+                  <conditions>
+                    <condition number="220" type="jump" coverage="0%" />
+                  </conditions>
+                </line>
+                <line number="115" hits="0" branch="True" condition-coverage="0% (0/2)">
+                  <conditions>
+                    <condition number="256" type="jump" coverage="0%" />
+                  </conditions>
+                </line>
+                <line number="116" hits="0" branch="False" />
+                <line number="117" hits="0" branch="False" />
+              </lines>
+            </method>
+          </methods>
+          <lines>
+            <line number="112" hits="0" branch="False" />
+            <line number="113" hits="0" branch="True" condition-coverage="0% (0/2)">
+              <conditions>
+                <condition number="163" type="jump" coverage="0%" />
+              </conditions>
+            </line>
+            <line number="114" hits="0" branch="True" condition-coverage="0% (0/2)">
+              <conditions>
+                <condition number="220" type="jump" coverage="0%" />
+              </conditions>
+            </line>
+            <line number="115" hits="0" branch="True" condition-coverage="0% (0/2)">
+              <conditions>
+                <condition number="256" type="jump" coverage="0%" />
+              </conditions>
+            </line>
+            <line number="116" hits="0" branch="False" />
+            <line number="117" hits="0" branch="False" />
+          </lines>
+        </class>
+        <class name="BookingApi.BookingService/&lt;SaveAsync&gt;d__4" filename="BookingService.cs" line-rate="0" branch-rate="0" complexity="12">
+          <methods>
+            <method name="MoveNext" signature="()" line-rate="0" branch-rate="0" complexity="12">
+              <lines>
+                <line number="66" hits="0" branch="False" />
+                <line number="68" hits="0" branch="False" />
+                <line number="69" hits="0" branch="True" condition-coverage="0% (0/2)">
+                  <conditions>
+                    <condition number="385" type="jump" coverage="0%" />
+                  </conditions>
+                </line>
+                <line number="70" hits="0" branch="True" condition-coverage="0% (0/2)">
+                  <conditions>
+                    <condition number="874" type="jump" coverage="0%" />
+                  </conditions>
+                </line>
+                <line number="71" hits="0" branch="False" />
+                <line number="72" hits="0" branch="False" />
+                <line number="73" hits="0" branch="False" />
+                <line number="74" hits="0" branch="False" />
                 <line number="76" hits="0" branch="False" />
-                <line number="77" hits="0" branch="False" />
+                <line number="77" hits="0" branch="True" condition-coverage="0% (0/2)">
+                  <conditions>
+                    <condition number="1661" type="jump" coverage="0%" />
+                  </conditions>
+                </line>
                 <line number="78" hits="0" branch="False" />
                 <line number="79" hits="0" branch="False" />
                 <line number="80" hits="0" branch="False" />
                 <line number="81" hits="0" branch="False" />
                 <line number="82" hits="0" branch="False" />
-                <line number="83" hits="0" branch="False" />
+                <line number="83" hits="0" branch="True" condition-coverage="0% (0/4)">
+                  <conditions>
+                    <condition number="1933" type="jump" coverage="0%" />
+                    <condition number="1942" type="jump" coverage="0%" />
+                  </conditions>
+                </line>
                 <line number="84" hits="0" branch="False" />
-                <line number="85" hits="0" branch="False" />
+                <line number="85" hits="0" branch="True" condition-coverage="0% (0/2)">
+                  <conditions>
+                    <condition number="1999" type="jump" coverage="0%" />
+                  </conditions>
+                </line>
                 <line number="86" hits="0" branch="False" />
                 <line number="87" hits="0" branch="False" />
                 <line number="88" hits="0" branch="False" />
                 <line number="89" hits="0" branch="False" />
-                <line number="90" hits="0" branch="False" />
-                <line number="91" hits="0" branch="False" />
-                <line number="92" hits="0" branch="False" />
               </lines>
             </method>
           </methods>
           <lines>
-            <line number="72" hits="0" branch="False" />
-            <line number="74" hits="0" branch="False" />
-            <line number="75" hits="0" branch="True" condition-coverage="0% (0/2)">
+            <line number="66" hits="0" branch="False" />
+            <line number="68" hits="0" branch="False" />
+            <line number="69" hits="0" branch="True" condition-coverage="0% (0/2)">
               <conditions>
-                <condition number="519" type="jump" coverage="0%" />
+                <condition number="385" type="jump" coverage="0%" />
               </conditions>
             </line>
+            <line number="70" hits="0" branch="True" condition-coverage="0% (0/2)">
+              <conditions>
+                <condition number="874" type="jump" coverage="0%" />
+              </conditions>
+            </line>
+            <line number="71" hits="0" branch="False" />
+            <line number="72" hits="0" branch="False" />
+            <line number="73" hits="0" branch="False" />
+            <line number="74" hits="0" branch="False" />
             <line number="76" hits="0" branch="False" />
-            <line number="77" hits="0" branch="False" />
+            <line number="77" hits="0" branch="True" condition-coverage="0% (0/2)">
+              <conditions>
+                <condition number="1661" type="jump" coverage="0%" />
+              </conditions>
+            </line>
             <line number="78" hits="0" branch="False" />
             <line number="79" hits="0" branch="False" />
             <line number="80" hits="0" branch="False" />
             <line number="81" hits="0" branch="False" />
             <line number="82" hits="0" branch="False" />
-            <line number="83" hits="0" branch="False" />
+            <line number="83" hits="0" branch="True" condition-coverage="0% (0/4)">
+              <conditions>
+                <condition number="1933" type="jump" coverage="0%" />
+                <condition number="1942" type="jump" coverage="0%" />
+              </conditions>
+            </line>
             <line number="84" hits="0" branch="False" />
-            <line number="85" hits="0" branch="False" />
+            <line number="85" hits="0" branch="True" condition-coverage="0% (0/2)">
+              <conditions>
+                <condition number="1999" type="jump" coverage="0%" />
+              </conditions>
+            </line>
             <line number="86" hits="0" branch="False" />
             <line number="87" hits="0" branch="False" />
             <line number="88" hits="0" branch="False" />
             <line number="89" hits="0" branch="False" />
-            <line number="90" hits="0" branch="False" />
-            <line number="91" hits="0" branch="False" />
-            <line number="92" hits="0" branch="False" />
-          </lines>
-        </class>
-        <class name="BookingApi.BookingService/&lt;UsageAsync&gt;d__7" filename="BookingService.cs" line-rate="0" branch-rate="0" complexity="2">
-          <methods>
-            <method name="MoveNext" signature="()" line-rate="0" branch-rate="0" complexity="2">
-              <lines>
-                <line number="113" hits="0" branch="False" />
-                <line number="114" hits="0" branch="True" condition-coverage="0% (0/2)">
-                  <conditions>
-                    <condition number="103" type="jump" coverage="0%" />
-                  </conditions>
-                </line>
-                <line number="115" hits="0" branch="False" />
-                <line number="116" hits="0" branch="False" />
-                <line number="119" hits="0" branch="False" />
-                <line number="122" hits="0" branch="False" />
-              </lines>
-            </method>
-          </methods>
-          <lines>
-            <line number="113" hits="0" branch="False" />
-            <line number="114" hits="0" branch="True" condition-coverage="0% (0/2)">
-              <conditions>
-                <condition number="103" type="jump" coverage="0%" />
-              </conditions>
-            </line>
-            <line number="115" hits="0" branch="False" />
-            <line number="116" hits="0" branch="False" />
-            <line number="119" hits="0" branch="False" />
-            <line number="122" hits="0" branch="False" />
           </lines>
         </class>
         <class name="BookingApi.BookingSwagger" filename="BookingSwagger.cs" line-rate="0" branch-rate="0" complexity="24">
@@ -1120,54 +1184,30 @@
           <methods>
             <method name="get_RoomId" signature="()" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="6" hits="120" branch="False" />
+                <line number="6" hits="128" branch="False" />
               </lines>
             </method>
           </methods>
           <lines>
-            <line number="6" hits="120" branch="False" />
-          </lines>
-        </class>
-        <class name="BookingApi.RoomRequest" filename="Contracts.cs" line-rate="0" branch-rate="1" complexity="1">
-          <methods>
-            <method name="get_Number" signature="()" line-rate="0" branch-rate="1" complexity="1">
-              <lines>
-                <line number="7" hits="0" branch="False" />
-              </lines>
-            </method>
-          </methods>
-          <lines>
-            <line number="7" hits="0" branch="False" />
-          </lines>
-        </class>
-        <class name="BookingApi.RoomUsage" filename="Contracts.cs" line-rate="0" branch-rate="1" complexity="1">
-          <methods>
-            <method name="get_RoomId" signature="()" line-rate="0" branch-rate="1" complexity="1">
-              <lines>
-                <line number="8" hits="0" branch="False" />
-              </lines>
-            </method>
-          </methods>
-          <lines>
-            <line number="8" hits="0" branch="False" />
+            <line number="6" hits="128" branch="False" />
           </lines>
         </class>
         <class name="BookingApi.ApiError" filename="Contracts.cs" line-rate="1" branch-rate="1" complexity="2">
           <methods>
             <method name="get_Status" signature="()" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="11" hits="48" branch="False" />
+                <line number="9" hits="68" branch="False" />
               </lines>
             </method>
             <method name=".ctor" signature="(System.Int32,System.String)" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="9" hits="25" branch="False" />
+                <line number="7" hits="35" branch="False" />
               </lines>
             </method>
           </methods>
           <lines>
-            <line number="11" hits="48" branch="False" />
-            <line number="9" hits="25" branch="False" />
+            <line number="9" hits="68" branch="False" />
+            <line number="7" hits="35" branch="False" />
           </lines>
         </class>
         <class name="BookingApi.ApiControllerBase" filename="Controllers/ApiControllerBase.cs" line-rate="0" branch-rate="1" complexity="2">
@@ -1206,17 +1246,18 @@
             <line number="12" hits="0" branch="False" />
           </lines>
         </class>
-        <class name="BookingApi.AuthController/&lt;Login&gt;d__4" filename="Controllers/AuthController.cs" line-rate="0" branch-rate="0" complexity="4">
+        <class name="BookingApi.AuthController/&lt;Login&gt;d__4" filename="Controllers/AuthController.cs" line-rate="0" branch-rate="0" complexity="6">
           <methods>
-            <method name="MoveNext" signature="()" line-rate="0" branch-rate="0" complexity="4">
+            <method name="MoveNext" signature="()" line-rate="0" branch-rate="0" complexity="6">
               <lines>
                 <line number="16" hits="0" branch="False" />
                 <line number="17" hits="0" branch="False" />
                 <line number="18" hits="0" branch="False" />
-                <line number="19" hits="0" branch="True" condition-coverage="0% (0/4)">
+                <line number="19" hits="0" branch="True" condition-coverage="0% (0/6)">
                   <conditions>
                     <condition number="353" type="jump" coverage="0%" />
-                    <condition number="409" type="jump" coverage="0%" />
+                    <condition number="367" type="jump" coverage="0%" />
+                    <condition number="423" type="jump" coverage="0%" />
                   </conditions>
                 </line>
                 <line number="20" hits="0" branch="False" />
@@ -1237,10 +1278,11 @@
             <line number="16" hits="0" branch="False" />
             <line number="17" hits="0" branch="False" />
             <line number="18" hits="0" branch="False" />
-            <line number="19" hits="0" branch="True" condition-coverage="0% (0/4)">
+            <line number="19" hits="0" branch="True" condition-coverage="0% (0/6)">
               <conditions>
                 <condition number="353" type="jump" coverage="0%" />
-                <condition number="409" type="jump" coverage="0%" />
+                <condition number="367" type="jump" coverage="0%" />
+                <condition number="423" type="jump" coverage="0%" />
               </conditions>
             </line>
             <line number="20" hits="0" branch="False" />
@@ -1276,45 +1318,102 @@
             </line>
           </lines>
         </class>
-        <class name="BookingApi.BookingsController" filename="Controllers/BookingsController.cs" line-rate="0" branch-rate="0" complexity="9">
+        <class name="BookingApi.BookingsController" filename="Controllers/BookingsController.cs" line-rate="0" branch-rate="1" complexity="4">
           <methods>
             <method name="My" signature="()" line-rate="0" branch-rate="1" complexity="1">
               <lines>
+                <line number="17" hits="0" branch="False" />
                 <line number="18" hits="0" branch="False" />
-                <line number="19" hits="0" branch="False" />
               </lines>
             </method>
-            <method name="List" signature="(System.Nullable`1&lt;BookingApi.BookingStatus&gt;,System.Nullable`1&lt;System.DateOnly&gt;)" line-rate="0" branch-rate="0" complexity="4">
+            <method name="Update" signature="(System.Int32,BookingApi.BookingRequest)" line-rate="0" branch-rate="1" complexity="1">
               <lines>
-                <line number="23" hits="0" branch="False" />
-                <line number="24" hits="0" branch="False" />
-                <line number="25" hits="0" branch="True" condition-coverage="0% (0/2)">
-                  <conditions>
-                    <condition number="51" type="jump" coverage="0%" />
-                  </conditions>
-                </line>
-                <line number="26" hits="0" branch="True" condition-coverage="0% (0/2)">
-                  <conditions>
-                    <condition number="201" type="jump" coverage="0%" />
-                  </conditions>
-                </line>
-                <line number="27" hits="0" branch="False" />
-                <line number="28" hits="0" branch="False" />
-              </lines>
-            </method>
-            <method name="Approve" signature="(System.Int32)" line-rate="0" branch-rate="1" complexity="1">
-              <lines>
-                <line number="31" hits="0" branch="False" />
-              </lines>
-            </method>
-            <method name="Reject" signature="(System.Int32)" line-rate="0" branch-rate="1" complexity="1">
-              <lines>
-                <line number="34" hits="0" branch="False" />
+                <line number="22" hits="0" branch="False" />
               </lines>
             </method>
             <method name="Cancel" signature="(System.Int32)" line-rate="0" branch-rate="1" complexity="1">
               <lines>
-                <line number="37" hits="0" branch="False" />
+                <line number="32" hits="0" branch="False" />
+              </lines>
+            </method>
+            <method name=".ctor" signature="(BookingApi.BookingDb,BookingApi.BookingService)" line-rate="0" branch-rate="1" complexity="1">
+              <lines>
+                <line number="7" hits="0" branch="False" />
+              </lines>
+            </method>
+          </methods>
+          <lines>
+            <line number="17" hits="0" branch="False" />
+            <line number="18" hits="0" branch="False" />
+            <line number="22" hits="0" branch="False" />
+            <line number="32" hits="0" branch="False" />
+            <line number="7" hits="0" branch="False" />
+          </lines>
+        </class>
+        <class name="BookingApi.BookingsController/&lt;Create&gt;d__3" filename="Controllers/BookingsController.cs" line-rate="0" branch-rate="1" complexity="1">
+          <methods>
+            <method name="MoveNext" signature="()" line-rate="0" branch-rate="1" complexity="1">
+              <lines>
+                <line number="11" hits="0" branch="False" />
+                <line number="12" hits="0" branch="False" />
+                <line number="13" hits="0" branch="False" />
+                <line number="14" hits="0" branch="False" />
+              </lines>
+            </method>
+          </methods>
+          <lines>
+            <line number="11" hits="0" branch="False" />
+            <line number="12" hits="0" branch="False" />
+            <line number="13" hits="0" branch="False" />
+            <line number="14" hits="0" branch="False" />
+          </lines>
+        </class>
+        <class name="BookingApi.BookingsController/&lt;Delete&gt;d__6" filename="Controllers/BookingsController.cs" line-rate="0" branch-rate="1" complexity="1">
+          <methods>
+            <method name="MoveNext" signature="()" line-rate="0" branch-rate="1" complexity="1">
+              <lines>
+                <line number="26" hits="0" branch="False" />
+                <line number="27" hits="0" branch="False" />
+                <line number="28" hits="0" branch="False" />
+                <line number="29" hits="0" branch="False" />
+              </lines>
+            </method>
+          </methods>
+          <lines>
+            <line number="26" hits="0" branch="False" />
+            <line number="27" hits="0" branch="False" />
+            <line number="28" hits="0" branch="False" />
+            <line number="29" hits="0" branch="False" />
+          </lines>
+        </class>
+        <class name="BookingApi.RoomsController" filename="Controllers/RoomsController.cs" line-rate="0" branch-rate="0" complexity="8">
+          <methods>
+            <method name="List" signature="(System.Nullable`1&lt;System.Int32&gt;,System.Nullable`1&lt;BookingApi.RoomType&gt;,System.Nullable`1&lt;System.Boolean&gt;)" line-rate="0" branch-rate="0" complexity="6">
+              <lines>
+                <line number="12" hits="0" branch="False" />
+                <line number="13" hits="0" branch="False" />
+                <line number="14" hits="0" branch="True" condition-coverage="0% (0/2)">
+                  <conditions>
+                    <condition number="53" type="jump" coverage="0%" />
+                  </conditions>
+                </line>
+                <line number="15" hits="0" branch="True" condition-coverage="0% (0/2)">
+                  <conditions>
+                    <condition number="185" type="jump" coverage="0%" />
+                  </conditions>
+                </line>
+                <line number="16" hits="0" branch="True" condition-coverage="0% (0/2)">
+                  <conditions>
+                    <condition number="335" type="jump" coverage="0%" />
+                  </conditions>
+                </line>
+                <line number="17" hits="0" branch="False" />
+                <line number="18" hits="0" branch="False" />
+              </lines>
+            </method>
+            <method name="Available" signature="(System.DateOnly,System.TimeOnly,System.TimeOnly,System.Nullable`1&lt;System.Int32&gt;)" line-rate="0" branch-rate="1" complexity="1">
+              <lines>
+                <line number="26" hits="0" branch="False" />
               </lines>
             </method>
             <method name=".ctor" signature="(BookingApi.BookingDb,BookingApi.BookingService)" line-rate="0" branch-rate="1" complexity="1">
@@ -1324,173 +1423,52 @@
             </method>
           </methods>
           <lines>
-            <line number="18" hits="0" branch="False" />
-            <line number="19" hits="0" branch="False" />
-            <line number="23" hits="0" branch="False" />
-            <line number="24" hits="0" branch="False" />
-            <line number="25" hits="0" branch="True" condition-coverage="0% (0/2)">
-              <conditions>
-                <condition number="51" type="jump" coverage="0%" />
-              </conditions>
-            </line>
-            <line number="26" hits="0" branch="True" condition-coverage="0% (0/2)">
-              <conditions>
-                <condition number="201" type="jump" coverage="0%" />
-              </conditions>
-            </line>
-            <line number="27" hits="0" branch="False" />
-            <line number="28" hits="0" branch="False" />
-            <line number="31" hits="0" branch="False" />
-            <line number="34" hits="0" branch="False" />
-            <line number="37" hits="0" branch="False" />
-            <line number="8" hits="0" branch="False" />
-          </lines>
-        </class>
-        <class name="BookingApi.BookingsController/&lt;Create&gt;d__3" filename="Controllers/BookingsController.cs" line-rate="0" branch-rate="1" complexity="1">
-          <methods>
-            <method name="MoveNext" signature="()" line-rate="0" branch-rate="1" complexity="1">
-              <lines>
-                <line number="12" hits="0" branch="False" />
-                <line number="13" hits="0" branch="False" />
-                <line number="14" hits="0" branch="False" />
-                <line number="15" hits="0" branch="False" />
-              </lines>
-            </method>
-          </methods>
-          <lines>
             <line number="12" hits="0" branch="False" />
             <line number="13" hits="0" branch="False" />
-            <line number="14" hits="0" branch="False" />
-            <line number="15" hits="0" branch="False" />
-          </lines>
-        </class>
-        <class name="BookingApi.ReportsController" filename="Controllers/ReportsController.cs" line-rate="0" branch-rate="1" complexity="2">
-          <methods>
-            <method name="Usage" signature="(System.DateOnly,System.DateOnly)" line-rate="0" branch-rate="1" complexity="1">
-              <lines>
-                <line number="13" hits="0" branch="False" />
-              </lines>
-            </method>
-            <method name=".ctor" signature="(BookingApi.BookingService)" line-rate="0" branch-rate="1" complexity="1">
-              <lines>
-                <line number="9" hits="0" branch="False" />
-              </lines>
-            </method>
-          </methods>
-          <lines>
-            <line number="13" hits="0" branch="False" />
-            <line number="9" hits="0" branch="False" />
-          </lines>
-        </class>
-        <class name="BookingApi.RoomsController" filename="Controllers/RoomsController.cs" line-rate="0" branch-rate="0" complexity="10">
-          <methods>
-            <method name="List" signature="(System.Nullable`1&lt;System.Int32&gt;,System.Nullable`1&lt;BookingApi.RoomType&gt;,System.Nullable`1&lt;System.Boolean&gt;)" line-rate="0" branch-rate="0" complexity="6">
-              <lines>
-                <line number="13" hits="0" branch="False" />
-                <line number="14" hits="0" branch="False" />
-                <line number="15" hits="0" branch="True" condition-coverage="0% (0/2)">
-                  <conditions>
-                    <condition number="58" type="jump" coverage="0%" />
-                  </conditions>
-                </line>
-                <line number="16" hits="0" branch="True" condition-coverage="0% (0/2)">
-                  <conditions>
-                    <condition number="190" type="jump" coverage="0%" />
-                  </conditions>
-                </line>
-                <line number="17" hits="0" branch="True" condition-coverage="0% (0/2)">
-                  <conditions>
-                    <condition number="340" type="jump" coverage="0%" />
-                  </conditions>
-                </line>
-                <line number="18" hits="0" branch="False" />
-                <line number="19" hits="0" branch="False" />
-              </lines>
-            </method>
-            <method name="Get" signature="(System.Int32)" line-rate="0" branch-rate="1" complexity="1">
-              <lines>
-                <line number="22" hits="0" branch="False" />
-              </lines>
-            </method>
-            <method name="Available" signature="(System.DateOnly,System.TimeOnly,System.TimeOnly)" line-rate="0" branch-rate="1" complexity="1">
-              <lines>
-                <line number="26" hits="0" branch="False" />
-              </lines>
-            </method>
-            <method name="Update" signature="(System.Int32,BookingApi.RoomRequest)" line-rate="0" branch-rate="1" complexity="1">
-              <lines>
-                <line number="45" hits="0" branch="False" />
-              </lines>
-            </method>
-            <method name=".ctor" signature="(BookingApi.BookingDb,BookingApi.RoomService,BookingApi.BookingService)" line-rate="0" branch-rate="1" complexity="1">
-              <lines>
-                <line number="9" hits="0" branch="False" />
-              </lines>
-            </method>
-          </methods>
-          <lines>
-            <line number="13" hits="0" branch="False" />
-            <line number="14" hits="0" branch="False" />
+            <line number="14" hits="0" branch="True" condition-coverage="0% (0/2)">
+              <conditions>
+                <condition number="53" type="jump" coverage="0%" />
+              </conditions>
+            </line>
             <line number="15" hits="0" branch="True" condition-coverage="0% (0/2)">
               <conditions>
-                <condition number="58" type="jump" coverage="0%" />
+                <condition number="185" type="jump" coverage="0%" />
               </conditions>
             </line>
             <line number="16" hits="0" branch="True" condition-coverage="0% (0/2)">
               <conditions>
-                <condition number="190" type="jump" coverage="0%" />
+                <condition number="335" type="jump" coverage="0%" />
               </conditions>
             </line>
-            <line number="17" hits="0" branch="True" condition-coverage="0% (0/2)">
-              <conditions>
-                <condition number="340" type="jump" coverage="0%" />
-              </conditions>
-            </line>
+            <line number="17" hits="0" branch="False" />
             <line number="18" hits="0" branch="False" />
-            <line number="19" hits="0" branch="False" />
-            <line number="22" hits="0" branch="False" />
             <line number="26" hits="0" branch="False" />
-            <line number="45" hits="0" branch="False" />
-            <line number="9" hits="0" branch="False" />
+            <line number="8" hits="0" branch="False" />
           </lines>
         </class>
-        <class name="BookingApi.RoomsController/&lt;Create&gt;d__8" filename="Controllers/RoomsController.cs" line-rate="0" branch-rate="1" complexity="1">
+        <class name="BookingApi.RoomsController/&lt;Get&gt;d__4" filename="Controllers/RoomsController.cs" line-rate="0" branch-rate="0" complexity="2">
           <methods>
-            <method name="MoveNext" signature="()" line-rate="0" branch-rate="1" complexity="1">
+            <method name="MoveNext" signature="()" line-rate="0" branch-rate="0" complexity="2">
               <lines>
-                <line number="39" hits="0" branch="False" />
-                <line number="40" hits="0" branch="False" />
-                <line number="41" hits="0" branch="False" />
-                <line number="42" hits="0" branch="False" />
+                <line number="21" hits="0" branch="True" condition-coverage="0% (0/2)">
+                  <conditions>
+                    <condition number="277" type="jump" coverage="0%" />
+                  </conditions>
+                </line>
+                <line number="22" hits="0" branch="False" />
               </lines>
             </method>
           </methods>
           <lines>
-            <line number="39" hits="0" branch="False" />
-            <line number="40" hits="0" branch="False" />
-            <line number="41" hits="0" branch="False" />
-            <line number="42" hits="0" branch="False" />
+            <line number="21" hits="0" branch="True" condition-coverage="0% (0/2)">
+              <conditions>
+                <condition number="277" type="jump" coverage="0%" />
+              </conditions>
+            </line>
+            <line number="22" hits="0" branch="False" />
           </lines>
         </class>
-        <class name="BookingApi.RoomsController/&lt;Delete&gt;d__10" filename="Controllers/RoomsController.cs" line-rate="0" branch-rate="1" complexity="1">
-          <methods>
-            <method name="MoveNext" signature="()" line-rate="0" branch-rate="1" complexity="1">
-              <lines>
-                <line number="49" hits="0" branch="False" />
-                <line number="50" hits="0" branch="False" />
-                <line number="51" hits="0" branch="False" />
-                <line number="52" hits="0" branch="False" />
-              </lines>
-            </method>
-          </methods>
-          <lines>
-            <line number="49" hits="0" branch="False" />
-            <line number="50" hits="0" branch="False" />
-            <line number="51" hits="0" branch="False" />
-            <line number="52" hits="0" branch="False" />
-          </lines>
-        </class>
-        <class name="BookingApi.RoomsController/&lt;Schedule&gt;d__7" filename="Controllers/RoomsController.cs" line-rate="0" branch-rate="1" complexity="1">
+        <class name="BookingApi.RoomsController/&lt;Schedule&gt;d__6" filename="Controllers/RoomsController.cs" line-rate="0" branch-rate="1" complexity="1">
           <methods>
             <method name="MoveNext" signature="()" line-rate="0" branch-rate="1" complexity="1">
               <lines>
@@ -1516,48 +1494,48 @@
           <methods>
             <method name="get_Id" signature="()" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="9" hits="30" branch="False" />
+                <line number="9" hits="35" branch="False" />
               </lines>
             </method>
             <method name="get_Number" signature="()" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="10" hits="16" branch="False" />
+                <line number="10" hits="17" branch="False" />
               </lines>
             </method>
             <method name="get_Building" signature="()" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="11" hits="16" branch="False" />
+                <line number="11" hits="17" branch="False" />
               </lines>
             </method>
             <method name="get_Floor" signature="()" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="12" hits="16" branch="False" />
+                <line number="12" hits="17" branch="False" />
               </lines>
             </method>
             <method name="get_Capacity" signature="()" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="13" hits="29" branch="False" />
+                <line number="13" hits="30" branch="False" />
               </lines>
             </method>
             <method name="get_Type" signature="()" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="14" hits="16" branch="False" />
+                <line number="14" hits="17" branch="False" />
               </lines>
             </method>
             <method name="get_HasProjector" signature="()" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="15" hits="16" branch="False" />
+                <line number="15" hits="17" branch="False" />
               </lines>
             </method>
           </methods>
           <lines>
-            <line number="9" hits="30" branch="False" />
-            <line number="10" hits="16" branch="False" />
-            <line number="11" hits="16" branch="False" />
-            <line number="12" hits="16" branch="False" />
-            <line number="13" hits="29" branch="False" />
-            <line number="14" hits="16" branch="False" />
-            <line number="15" hits="16" branch="False" />
+            <line number="9" hits="35" branch="False" />
+            <line number="10" hits="17" branch="False" />
+            <line number="11" hits="17" branch="False" />
+            <line number="12" hits="17" branch="False" />
+            <line number="13" hits="30" branch="False" />
+            <line number="14" hits="17" branch="False" />
+            <line number="15" hits="17" branch="False" />
           </lines>
         </class>
         <class name="BookingApi.User" filename="Models.cs" line-rate="0" branch-rate="1" complexity="5">
@@ -1600,206 +1578,66 @@
           <methods>
             <method name="get_Id" signature="()" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="29" hits="29" branch="False" />
+                <line number="29" hits="24" branch="False" />
               </lines>
             </method>
             <method name="get_RoomId" signature="()" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="30" hits="29" branch="False" />
+                <line number="30" hits="24" branch="False" />
               </lines>
             </method>
             <method name="get_UserId" signature="()" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="31" hits="32" branch="False" />
+                <line number="31" hits="41" branch="False" />
               </lines>
             </method>
             <method name="get_Date" signature="()" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="32" hits="39" branch="False" />
+                <line number="32" hits="29" branch="False" />
               </lines>
             </method>
             <method name="get_Start" signature="()" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="33" hits="44" branch="False" />
+                <line number="33" hits="36" branch="False" />
               </lines>
             </method>
             <method name="get_End" signature="()" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="34" hits="33" branch="False" />
+                <line number="34" hits="34" branch="False" />
               </lines>
             </method>
             <method name="get_Purpose" signature="()" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="35" hits="29" branch="False" />
+                <line number="35" hits="24" branch="False" />
               </lines>
             </method>
             <method name="get_Attendees" signature="()" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="36" hits="29" branch="False" />
+                <line number="36" hits="24" branch="False" />
               </lines>
             </method>
             <method name="get_Status" signature="()" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="37" hits="67" branch="False" />
+                <line number="37" hits="52" branch="False" />
               </lines>
             </method>
             <method name="get_CreatedAt" signature="()" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="38" hits="29" branch="False" />
+                <line number="38" hits="24" branch="False" />
               </lines>
             </method>
           </methods>
           <lines>
-            <line number="29" hits="29" branch="False" />
-            <line number="30" hits="29" branch="False" />
-            <line number="31" hits="32" branch="False" />
-            <line number="32" hits="39" branch="False" />
-            <line number="33" hits="44" branch="False" />
-            <line number="34" hits="33" branch="False" />
-            <line number="35" hits="29" branch="False" />
-            <line number="36" hits="29" branch="False" />
-            <line number="37" hits="67" branch="False" />
-            <line number="38" hits="29" branch="False" />
-          </lines>
-        </class>
-        <class name="BookingApi.RoomService" filename="RoomService.cs" line-rate="0" branch-rate="1" complexity="1">
-          <methods>
-            <method name=".ctor" signature="(BookingApi.BookingDb)" line-rate="0" branch-rate="1" complexity="1">
-              <lines>
-                <line number="5" hits="0" branch="False" />
-              </lines>
-            </method>
-          </methods>
-          <lines>
-            <line number="5" hits="0" branch="False" />
-          </lines>
-        </class>
-        <class name="BookingApi.RoomService/&lt;DeleteAsync&gt;d__4" filename="RoomService.cs" line-rate="0" branch-rate="0" complexity="2">
-          <methods>
-            <method name="MoveNext" signature="()" line-rate="0" branch-rate="0" complexity="2">
-              <lines>
-                <line number="28" hits="0" branch="False" />
-                <line number="29" hits="0" branch="False" />
-                <line number="30" hits="0" branch="False" />
-                <line number="31" hits="0" branch="True" condition-coverage="0% (0/2)">
-                  <conditions>
-                    <condition number="660" type="jump" coverage="0%" />
-                  </conditions>
-                </line>
-                <line number="32" hits="0" branch="False" />
-                <line number="33" hits="0" branch="False" />
-                <line number="34" hits="0" branch="False" />
-                <line number="35" hits="0" branch="False" />
-                <line number="36" hits="0" branch="False" />
-              </lines>
-            </method>
-          </methods>
-          <lines>
-            <line number="28" hits="0" branch="False" />
-            <line number="29" hits="0" branch="False" />
-            <line number="30" hits="0" branch="False" />
-            <line number="31" hits="0" branch="True" condition-coverage="0% (0/2)">
-              <conditions>
-                <condition number="660" type="jump" coverage="0%" />
-              </conditions>
-            </line>
-            <line number="32" hits="0" branch="False" />
-            <line number="33" hits="0" branch="False" />
-            <line number="34" hits="0" branch="False" />
-            <line number="35" hits="0" branch="False" />
-            <line number="36" hits="0" branch="False" />
-          </lines>
-        </class>
-        <class name="BookingApi.RoomService/&lt;GetAsync&gt;d__2" filename="RoomService.cs" line-rate="0" branch-rate="0" complexity="2">
-          <methods>
-            <method name="MoveNext" signature="()" line-rate="0" branch-rate="0" complexity="2">
-              <lines>
-                <line number="7" hits="0" branch="True" condition-coverage="0% (0/2)">
-                  <conditions>
-                    <condition number="158" type="jump" coverage="0%" />
-                  </conditions>
-                </line>
-                <line number="8" hits="0" branch="False" />
-              </lines>
-            </method>
-          </methods>
-          <lines>
-            <line number="7" hits="0" branch="True" condition-coverage="0% (0/2)">
-              <conditions>
-                <condition number="158" type="jump" coverage="0%" />
-              </conditions>
-            </line>
-            <line number="8" hits="0" branch="False" />
-          </lines>
-        </class>
-        <class name="BookingApi.RoomService/&lt;SaveAsync&gt;d__3" filename="RoomService.cs" line-rate="0" branch-rate="0" complexity="12">
-          <methods>
-            <method name="MoveNext" signature="()" line-rate="0" branch-rate="0" complexity="12">
-              <lines>
-                <line number="11" hits="0" branch="False" />
-                <line number="12" hits="0" branch="True" condition-coverage="0% (0/8)">
-                  <conditions>
-                    <condition number="45" type="jump" coverage="0%" />
-                    <condition number="63" type="jump" coverage="0%" />
-                    <condition number="77" type="jump" coverage="0%" />
-                    <condition number="103" type="jump" coverage="0%" />
-                  </conditions>
-                </line>
-                <line number="13" hits="0" branch="False" />
-                <line number="14" hits="0" branch="False" />
-                <line number="15" hits="0" branch="True" condition-coverage="0% (0/2)">
-                  <conditions>
-                    <condition number="132" type="jump" coverage="0%" />
-                  </conditions>
-                </line>
-                <line number="16" hits="0" branch="False" />
-                <line number="17" hits="0" branch="False" />
-                <line number="18" hits="0" branch="False" />
-                <line number="19" hits="0" branch="False" />
-                <line number="20" hits="0" branch="False" />
-                <line number="21" hits="0" branch="False" />
-                <line number="22" hits="0" branch="True" condition-coverage="0% (0/2)">
-                  <conditions>
-                    <condition number="496" type="jump" coverage="0%" />
-                  </conditions>
-                </line>
-                <line number="23" hits="0" branch="False" />
-                <line number="24" hits="0" branch="False" />
-                <line number="25" hits="0" branch="False" />
-              </lines>
-            </method>
-          </methods>
-          <lines>
-            <line number="11" hits="0" branch="False" />
-            <line number="12" hits="0" branch="True" condition-coverage="0% (0/8)">
-              <conditions>
-                <condition number="45" type="jump" coverage="0%" />
-                <condition number="63" type="jump" coverage="0%" />
-                <condition number="77" type="jump" coverage="0%" />
-                <condition number="103" type="jump" coverage="0%" />
-              </conditions>
-            </line>
-            <line number="13" hits="0" branch="False" />
-            <line number="14" hits="0" branch="False" />
-            <line number="15" hits="0" branch="True" condition-coverage="0% (0/2)">
-              <conditions>
-                <condition number="132" type="jump" coverage="0%" />
-              </conditions>
-            </line>
-            <line number="16" hits="0" branch="False" />
-            <line number="17" hits="0" branch="False" />
-            <line number="18" hits="0" branch="False" />
-            <line number="19" hits="0" branch="False" />
-            <line number="20" hits="0" branch="False" />
-            <line number="21" hits="0" branch="False" />
-            <line number="22" hits="0" branch="True" condition-coverage="0% (0/2)">
-              <conditions>
-                <condition number="496" type="jump" coverage="0%" />
-              </conditions>
-            </line>
-            <line number="23" hits="0" branch="False" />
-            <line number="24" hits="0" branch="False" />
-            <line number="25" hits="0" branch="False" />
+            <line number="29" hits="24" branch="False" />
+            <line number="30" hits="24" branch="False" />
+            <line number="31" hits="41" branch="False" />
+            <line number="32" hits="29" branch="False" />
+            <line number="33" hits="36" branch="False" />
+            <line number="34" hits="34" branch="False" />
+            <line number="35" hits="24" branch="False" />
+            <line number="36" hits="24" branch="False" />
+            <line number="37" hits="52" branch="False" />
+            <line number="38" hits="24" branch="False" />
           </lines>
         </class>
       </classes>

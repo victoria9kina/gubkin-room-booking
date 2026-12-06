@@ -50,6 +50,14 @@ public class CreationRulesTests
     }
 
     [Fact]
+    public void Teacher_Creation_Is_Approved_Immediately()
+    {
+        var rules = CreateRules();
+        var status = rules.ValidateCreation(Request(), AnyRoom(), Role.Teacher, []);
+        Assert.Equal(BookingStatus.Approved, status);
+    }
+
+    [Fact]
     public void Student_Creation_Is_Forbidden()
     {
         var rules = CreateRules();
@@ -59,19 +67,26 @@ public class CreationRulesTests
     }
 
     [Fact]
-    public void Teacher_Creation_Is_Approved_Immediately()
-    {
-        var rules = CreateRules();
-        var status = rules.ValidateCreation(Request(), AnyRoom(), Role.Teacher, []);
-        Assert.Equal(BookingStatus.Approved, status);
-    }
-
-    [Fact]
     public void Admin_Creation_Is_Forbidden()
     {
         var rules = CreateRules();
         var error = Assert.Throws<ApiError>(() =>
             rules.ValidateCreation(Request(), AnyRoom(), Role.Admin, []));
         Assert.Equal(403, error.Status);
+    }
+    [Fact]
+    public void Attendees_Equal_To_Capacity_Is_Allowed()
+    {
+        var rules = CreateRules();
+        var status = rules.ValidateCreation(Request(attendees: 10), AnyRoom(capacity: 10), Role.Teacher, []);
+        Assert.Equal(BookingStatus.Approved, status);
+    }
+    [Fact]
+    public void Attendees_Null_Is_Accepted_By_Rules()
+    {
+        var rules = CreateRules();
+        var request = new BookingRequest(1, Tomorrow, new TimeOnly(10, 0), new TimeOnly(11, 0), "Лекция", null);
+        var status = rules.ValidateCreation(request, AnyRoom(), Role.Teacher, []);
+        Assert.Equal(BookingStatus.Approved, status);
     }
 }

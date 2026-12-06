@@ -44,4 +44,23 @@ public class StatusChangeTests
         Assert.Equal(400, error.Status);
         Assert.Equal(status, booking.Status);
     }
+    [Fact]
+    public void Teacher_Cancels_Own_Pending_Booking()
+    {
+        var booking = AnyBooking(BookingStatus.Pending);
+        BookingRules.ChangeStatus(booking, BookingStatus.Cancelled, 7, Role.Teacher);
+        Assert.Equal(BookingStatus.Cancelled, booking.Status);
+    }
+
+    [Theory]
+    [InlineData(BookingStatus.Approved)]
+    [InlineData(BookingStatus.Rejected)]
+    public void Approve_Or_Reject_Is_Not_Available(BookingStatus target)
+    {
+        var booking = AnyBooking(BookingStatus.Approved);
+        var error = Assert.Throws<ApiError>(() =>
+            BookingRules.ChangeStatus(booking, target, 7, Role.Teacher));
+        Assert.Equal(400, error.Status);
+        Assert.Equal(BookingStatus.Approved, booking.Status);
+    }
 }

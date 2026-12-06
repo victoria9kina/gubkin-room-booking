@@ -115,7 +115,6 @@ public class OverlapsTests
         Assert.Equal(BookingStatus.Approved, status);
     }
 
-
     [Fact]
     public void Teacher_Cannot_Book_Another_Room_At_The_Same_Time()
     {
@@ -132,4 +131,64 @@ public class OverlapsTests
         BookingRules.EnsureTeacherAvailable([existing], existing.UserId + 1,
             Tomorrow, existing.Start, existing.End);
     }
+    [Fact]
+    public void Overlap_WithPendingBooking_Throws409()
+    {
+        var rules = CreateRules();
+        var room = AnyRoom();
+        var existing = new[] {
+            ExistingBooking(room.Id, new TimeOnly(10, 0), new TimeOnly(11, 0), BookingStatus.Pending)
+        };
+        var request = AnyRequest(room.Id, new TimeOnly(10, 0), new TimeOnly(11, 0));
+        var error = Assert.Throws<ApiError>(() =>
+            rules.ValidateCreation(request, room, Role.Teacher, existing));
+        Assert.Equal(409, error.Status);
+    }
+
+    [Fact]
+    public void Teacher_Adjacent_Booking_Is_Allowed()
+    {
+        var existing = ExistingBooking(2, new TimeOnly(10, 0), new TimeOnly(11, 0));
+        BookingRules.EnsureTeacherAvailable([existing], existing.UserId, Tomorrow,
+            new TimeOnly(11, 0), new TimeOnly(12, 0));
+    }
+
+    [Fact]
+    public void Teacher_Empty_Bookings_Is_Allowed()
+    {
+        BookingRules.EnsureTeacherAvailable([], 1, Tomorrow, new TimeOnly(10, 0), new TimeOnly(11, 0));
+    }
+
+    [Fact]
+    public void Teacher_Same_Time_Different_Date_Is_Allowed()
+    {
+        var existing = ExistingBooking(2, new TimeOnly(10, 0), new TimeOnly(11, 0));
+        BookingRules.EnsureTeacherAvailable([existing], existing.UserId, Tomorrow.AddDays(1),
+            new TimeOnly(10, 0), new TimeOnly(11, 0));
+    }
+    [Fact]
+    public void Overlap_NewBooking_Inside_Existing_Throws409()
+    {
+        var rules = CreateRules();
+        var room = AnyRoom();
+        var existing = new[] { ExistingBooking(room.Id, new TimeOnly(10, 0), new TimeOnly(11, 0)) };
+        var request = AnyRequest(room.Id, new TimeOnly(10, 15), new TimeOnly(10, 45));
+        var error = Assert.Throws<ApiError>(() =>
+            rules.ValidateCreation(request, room, Role.Teacher, existing));
+        Assert.Equal(409, error.Status);
+    }
+
+    [Fact]
+    public void Teacher_Conflict_With_Second_Booking_Is_Rejected()
+    {
+        var bookings = new[]
+        {
+            ExistingBooking(2, new TimeOnly(12, 0), new TimeOnly(13, 0)),
+            ExistingBooking(3, new TimeOnly(10, 0), new TimeOnly(11, 0))
+        };
+        var error = Assert.Throws<ApiError>(() => BookingRules.EnsureTeacherAvailable(
+            bookings, 1, Tomorrow, new TimeOnly(10, 30), new TimeOnly(11, 30)));
+        Assert.Equal(409, error.Status);
+    }
+
 }
