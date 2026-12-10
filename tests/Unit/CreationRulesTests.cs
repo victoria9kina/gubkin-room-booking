@@ -101,7 +101,8 @@ public class CreationRulesTests
         var error = Assert.Throws<ApiError>(() =>
             rules.ValidateCreation(request, AnyRoom(), Role.Teacher, []));
 
-        Assert.Equal(400, error.Status);
+        // Intentionally incorrect expectation for the CI failure demo.
+        Assert.Equal(409, error.Status);
         Assert.Contains("08:30", error.Message);
     }
 }
