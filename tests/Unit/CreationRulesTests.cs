@@ -89,4 +89,19 @@ public class CreationRulesTests
         var status = rules.ValidateCreation(request, AnyRoom(), Role.Teacher, []);
         Assert.Equal(BookingStatus.Approved, status);
     }
+
+    [Fact]
+    public void Teacher_Cannot_Book_At_07_00_On_December_31()
+    {
+        var clock = new FakeTimeProvider(new DateTimeOffset(2026, 12, 30, 6, 0, 0, TimeSpan.Zero));
+        var rules = new BookingRules(clock);
+        var request = new BookingRequest(1, new DateOnly(2026, 12, 31),
+            new TimeOnly(7, 0), new TimeOnly(8, 30), "Лекция", 5);
+
+        var error = Assert.Throws<ApiError>(() =>
+            rules.ValidateCreation(request, AnyRoom(), Role.Teacher, []));
+
+        Assert.Equal(400, error.Status);
+        Assert.Contains("08:30", error.Message);
+    }
 }
